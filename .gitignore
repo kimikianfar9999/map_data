@@ -1,0 +1,13 @@
+# داده‌های خام و سنگین (OSM extract) — محلی نگه داشته می‌شوند
+data/
+*.pbf
+
+# تصاویر بررسی/دیباگ
+out/check_*.png
+out/map_check.png
+
+# فایل‌های موقت پایتون
+__pycache__/
+*.pyc
+.venv/
+venv/

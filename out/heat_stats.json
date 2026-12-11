@@ -1,0 +1,137 @@
+{
+ "cell_size_m": 200.0,
+ "cells": 220,
+ "cells_with_service": 213,
+ "cells_without_service": 7,
+ "service_pois": 1197,
+ "max_per_cell": 34,
+ "median_per_cell": 4,
+ "bins": [
+  4,
+  6,
+  8,
+  13,
+  16,
+  21,
+  34
+ ],
+ "colors": [
+  "#fee391",
+  "#fec44f",
+  "#fe9929",
+  "#ec7014",
+  "#cc4c02",
+  "#993404",
+  "#662506"
+ ],
+ "legend": [
+  "1–4",
+  "5–6",
+  "7–8",
+  "9–13",
+  "14–16",
+  "17–21",
+  "22–34"
+ ],
+ "excluded_groups": [
+  "ساختمان و عارضه",
+  "سایر",
+  "معابر و علائم ترافیکی"
+ ],
+ "service_groups": {
+  "خرید و تجارت": 400,
+  "ورزش، تفریح و فرهنگ": 169,
+  "حمل‌ونقل": 140,
+  "خدمات شهری و مالی": 115,
+  "آموزش": 75,
+  "سلامت و درمان": 69,
+  "اداری و عمومی": 63,
+  "خوراک و نوشیدنی": 51,
+  "مذهبی": 46,
+  "فضای سبز و کاربری زمین": 43,
+  "گردشگری": 13,
+  "صنایع و پیشه‌ها": 8,
+  "اقامت": 4,
+  "سایر خدمات": 1
+ },
+ "by_neighbourhood": [
+  {
+   "name": "یافت آباد شمالی",
+   "service_pois": 209
+  },
+  {
+   "name": "سجاد",
+   "service_pois": 125
+  },
+  {
+   "name": "امام زاده حسن",
+   "service_pois": 119
+  },
+  {
+   "name": "وصفنارد",
+   "service_pois": 117
+  },
+  {
+   "name": "بلورسازی",
+   "service_pois": 91
+  },
+  {
+   "name": "باغ خزانه",
+   "service_pois": 82
+  },
+  {
+   "name": "زهتابی",
+   "service_pois": 80
+  },
+  {
+   "name": "ابوذر شرقی",
+   "service_pois": 75
+  },
+  {
+   "name": "زمزم",
+   "service_pois": 67
+  },
+  {
+   "name": "آذری",
+   "service_pois": 66
+  },
+  {
+   "name": "ابوذر غربی",
+   "service_pois": 61
+  },
+  {
+   "name": "گلچین",
+   "service_pois": 43
+  },
+  {
+   "name": "جلیلی",
+   "service_pois": 39
+  },
+  {
+   "name": "مقدم",
+   "service_pois": 23
+  }
+ ],
+ "top_cells": [
+  {
+   "neighbourhood": "وصفنارد",
+   "service_pois": 34
+  },
+  {
+   "neighbourhood": "ابوذر شرقی",
+   "service_pois": 28
+  },
+  {
+   "neighbourhood": "یافت آباد شمالی",
+   "service_pois": 24
+  },
+  {
+   "neighbourhood": "وصفنارد",
+   "service_pois": 23
+  },
+  {
+   "neighbourhood": "سجاد",
+   "service_pois": 21
+  }
+ ]
+}

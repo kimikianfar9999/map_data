@@ -1,0 +1,31 @@
+{
+ "walk_km": 38.8,
+ "walk_segments": 632,
+ "walk_by_type_km": {
+  "footway": 38.266,
+  "steps": 0.495,
+  "corridor": 0.043,
+  "path": 0.007
+ },
+ "walk_areas_km": {
+  "یافت آباد شمالی": 10.23,
+  "وصفنارد": 7.33,
+  "امام زاده حسن": 5.86,
+  "بلورسازی": 3.19,
+  "باغ خزانه": 2.34,
+  "آذری": 2.33,
+  "زهتابی": 2.26,
+  "ابوذر غربی": 1.64,
+  "زمزم": 1.09,
+  "ابوذر شرقی": 0.98,
+  "مقدم": 0.9,
+  "سجاد": 0.37,
+  "جلیلی": 0.28
+ },
+ "buildings": 254,
+ "buildings_without_neighbourhood": 0,
+ "addresses": 208,
+ "addresses_with_building": 66,
+ "addresses_without_building": 142,
+ "addresses_without_building_pct": 68.3
+}

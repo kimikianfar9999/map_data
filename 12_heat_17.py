@@ -72,8 +72,9 @@ for key, b in buckets.items():
         },
     })
 
-feats.sort(key=lambda f: -f["properties"]["service_pois"])
-vals = sorted(f["properties"]["service_pois"] for f in feats if f["properties"]["service_pois"] > 0)
+feats.sort(key=lambda f: -f["properties"]["per_km2"])
+svc_vals = sorted(f["properties"]["service_pois"] for f in feats if f["properties"]["service_pois"] > 0)
+vals = sorted(f["properties"]["per_km2"] for f in feats if f["properties"]["service_pois"] > 0)
 
 # colour classes from the real distribution, not a guess
 bins = []
@@ -98,7 +99,7 @@ for r in rows:
         continue
     by_nb[r["neighbourhood"] or "(نامشخص)"] += 1
 
-svc_total = sum(vals)
+svc_total = sum(svc_vals)
 # empty cells are not drawn: they would take the colour of the lowest class
 feats_all = feats
 feats = [f for f in feats if f["properties"]["service_pois"] > 0]
@@ -108,8 +109,8 @@ stats = {
     "cells_with_service": len(vals),
     "cells_without_service": len(feats_all) - len(vals),
     "service_pois": svc_total,
-    "max_per_cell": vals[-1] if vals else 0,
-    "median_per_cell": vals[len(vals) // 2] if vals else 0,
+    "max_per_km2": vals[-1] if vals else 0,
+    "median_per_km2": vals[len(vals) // 2] if vals else 0,
     "bins": bins,
     "colors": colors,
     "legend": legend,
@@ -118,7 +119,8 @@ stats = {
         r["group"] for r in rows if r["group"] not in SKIP_GROUPS).most_common()),
     "by_neighbourhood": [{"name": k, "service_pois": v} for k, v in by_nb.most_common()],
     "top_cells": [{"neighbourhood": f["properties"]["neighbourhood"],
-                   "service_pois": f["properties"]["service_pois"]}
+                   "service_pois": f["properties"]["service_pois"],
+                   "per_km2": f["properties"]["per_km2"]}
                   for f in feats[:5]],
 }
 json.dump({"type": "FeatureCollection", "features": feats},

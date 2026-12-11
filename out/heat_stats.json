@@ -4,16 +4,16 @@
  "cells_with_service": 213,
  "cells_without_service": 7,
  "service_pois": 1197,
- "max_per_cell": 34,
- "median_per_cell": 4,
+ "max_per_km2": 1738,
+ "median_per_km2": 125,
  "bins": [
-  4,
-  6,
-  8,
-  13,
-  16,
-  21,
-  34
+  125,
+  182,
+  300,
+  400,
+  533,
+  662,
+  1738
  ],
  "colors": [
   "#fee391",
@@ -25,13 +25,13 @@
   "#662506"
  ],
  "legend": [
-  "1–4",
-  "5–6",
-  "7–8",
-  "9–13",
-  "14–16",
-  "17–21",
-  "22–34"
+  "1–125",
+  "126–182",
+  "183–300",
+  "301–400",
+  "401–533",
+  "534–662",
+  "663–1738"
  ],
  "excluded_groups": [
   "ساختمان و عارضه",
@@ -114,24 +114,29 @@
  ],
  "top_cells": [
   {
+   "neighbourhood": "آذری",
+   "service_pois": 3,
+   "per_km2": 1738
+  },
+  {
    "neighbourhood": "وصفنارد",
-   "service_pois": 34
+   "service_pois": 34,
+   "per_km2": 850
+  },
+  {
+   "neighbourhood": "آذری",
+   "service_pois": 11,
+   "per_km2": 809
   },
   {
    "neighbourhood": "ابوذر شرقی",
-   "service_pois": 28
+   "service_pois": 28,
+   "per_km2": 700
   },
   {
-   "neighbourhood": "یافت آباد شمالی",
-   "service_pois": 24
-  },
-  {
-   "neighbourhood": "وصفنارد",
-   "service_pois": 23
-  },
-  {
-   "neighbourhood": "سجاد",
-   "service_pois": 21
+   "neighbourhood": "امام زاده حسن",
+   "service_pois": 14,
+   "per_km2": 662
   }
  ]
 }

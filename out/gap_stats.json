@@ -1,0 +1,176 @@
+{
+ "neighbourhoods": 14,
+ "median_service_per_km2": 133,
+ "q25_cell_per_km2": 75,
+ "cold_cells_count": 75,
+ "cold_cells_top10": [
+  {
+   "cell": "5_1",
+   "neighbourhood": "زهتابی",
+   "service_pois": 1,
+   "per_km2": 25
+  },
+  {
+   "cell": "15_16",
+   "neighbourhood": "بلورسازی",
+   "service_pois": 1,
+   "per_km2": 25
+  },
+  {
+   "cell": "8_10",
+   "neighbourhood": "سجاد",
+   "service_pois": 1,
+   "per_km2": 25
+  },
+  {
+   "cell": "7_8",
+   "neighbourhood": "جلیلی",
+   "service_pois": 1,
+   "per_km2": 25
+  },
+  {
+   "cell": "12_14",
+   "neighbourhood": "باغ خزانه",
+   "service_pois": 1,
+   "per_km2": 25
+  },
+  {
+   "cell": "14_15",
+   "neighbourhood": "بلورسازی",
+   "service_pois": 1,
+   "per_km2": 25
+  },
+  {
+   "cell": "6_16",
+   "neighbourhood": "امام زاده حسن",
+   "service_pois": 1,
+   "per_km2": 25
+  },
+  {
+   "cell": "10_7",
+   "neighbourhood": "گلچین",
+   "service_pois": 1,
+   "per_km2": 25
+  },
+  {
+   "cell": "11_8",
+   "neighbourhood": "گلچین",
+   "service_pois": 1,
+   "per_km2": 25
+  },
+  {
+   "cell": "6_5",
+   "neighbourhood": "وصفنارد",
+   "service_pois": 1,
+   "per_km2": 25
+  }
+ ],
+ "top_gap_neighbourhoods": [
+  {
+   "neighbourhood": "بلورسازی",
+   "area_km2": 0.88,
+   "service_pois": 91,
+   "service_per_km2": 103,
+   "school_count": 0,
+   "pharmacy_count": 2,
+   "park_count": 15,
+   "bakery_count": 0,
+   "school_pct_400": 31.7,
+   "pharmacy_pct_400": 49.4,
+   "park_pct_400": 100.0,
+   "bakery_pct_400": 0.0,
+   "any_pct_400": 100.0,
+   "zero_types": "مدرسه، نانوایی",
+   "zero_groups": "خوراک و نوشیدنی",
+   "gap_score": 37.2
+  },
+  {
+   "neighbourhood": "مقدم",
+   "area_km2": 0.34,
+   "service_pois": 23,
+   "service_per_km2": 68,
+   "school_count": 1,
+   "pharmacy_count": 1,
+   "park_count": 1,
+   "bakery_count": 0,
+   "school_pct_400": 94.0,
+   "pharmacy_pct_400": 96.6,
+   "park_pct_400": 72.2,
+   "bakery_pct_400": 62.7,
+   "any_pct_400": 98.8,
+   "zero_types": "نانوایی",
+   "zero_groups": "-",
+   "gap_score": 25.6
+  },
+  {
+   "neighbourhood": "آذری",
+   "area_km2": 0.54,
+   "service_pois": 66,
+   "service_per_km2": 123,
+   "school_count": 1,
+   "pharmacy_count": 2,
+   "park_count": 6,
+   "bakery_count": 0,
+   "school_pct_400": 61.2,
+   "pharmacy_pct_400": 59.6,
+   "park_pct_400": 98.1,
+   "bakery_pct_400": 41.3,
+   "any_pct_400": 100.0,
+   "zero_types": "نانوایی",
+   "zero_groups": "فضای سبز و کاربری زمین",
+   "gap_score": 21.5
+  },
+  {
+   "neighbourhood": "گلچین",
+   "area_km2": 0.51,
+   "service_pois": 43,
+   "service_per_km2": 85,
+   "school_count": 6,
+   "pharmacy_count": 4,
+   "park_count": 1,
+   "bakery_count": 2,
+   "school_pct_400": 99.0,
+   "pharmacy_pct_400": 79.4,
+   "park_pct_400": 69.5,
+   "bakery_pct_400": 79.3,
+   "any_pct_400": 99.5,
+   "zero_types": "-",
+   "zero_groups": "خوراک و نوشیدنی",
+   "gap_score": 19.7
+  },
+  {
+   "neighbourhood": "جلیلی",
+   "area_km2": 0.37,
+   "service_pois": 39,
+   "service_per_km2": 105,
+   "school_count": 1,
+   "pharmacy_count": 1,
+   "park_count": 0,
+   "bakery_count": 5,
+   "school_pct_400": 96.0,
+   "pharmacy_pct_400": 90.9,
+   "park_pct_400": 97.7,
+   "bakery_pct_400": 100.0,
+   "any_pct_400": 100.0,
+   "zero_types": "پارک",
+   "zero_groups": "فضای سبز و کاربری زمین",
+   "gap_score": 15.5
+  }
+ ],
+ "service_groups": {
+  "خرید و تجارت": 400,
+  "ورزش، تفریح و فرهنگ": 169,
+  "حمل‌ونقل": 140,
+  "خدمات شهری و مالی": 115,
+  "آموزش": 75,
+  "سلامت و درمان": 69,
+  "اداری و عمومی": 63,
+  "خوراک و نوشیدنی": 51,
+  "مذهبی": 46,
+  "فضای سبز و کاربری زمین": 43,
+  "گردشگری": 13,
+  "صنایع و پیشه‌ها": 8,
+  "اقامت": 4,
+  "سایر خدمات": 1
+ }
+}

@@ -26,6 +26,8 @@ heat_fc = json.load(open("out/region17_heat.geojson"))
 heat_stats = json.load(open("out/heat_stats.json"))
 gap_rows = list(csv.DictReader(open("out/region17_gap.csv", encoding="utf-8-sig")))
 gap_by = {r["neighbourhood"]: r for r in gap_rows}
+pc_rows = list(csv.DictReader(open("out/region17_percapita.csv", encoding="utf-8-sig")))
+pc_by = {r["neighbourhood"]: r for r in pc_rows}
 
 HDR = {
     "name": "نام", "name_en": "نام لاتین", "group": "گروه", "category": "نوع",
@@ -199,6 +201,20 @@ for f in gap_areas_json["features"]:
     f["properties"]["gap_service_pois"] = r.get("service_pois", "")
     f["properties"]["gap_any_pct_400"] = r.get("any_pct_400", "")
 gap_areas_fc = gap_areas_json
+pc_areas_json = json.loads(json.dumps(areas_json))
+for f in pc_areas_json["features"]:
+    r = pc_by.get(f["properties"]["name"], {})
+    try:
+        f["properties"]["pc_service_per_1000"] = float(r.get("service_per_1000", 0) or 0)
+    except (TypeError, ValueError):
+        f["properties"]["pc_service_per_1000"] = 0.0
+    f["properties"]["pc_population"] = r.get("population", "")
+    f["properties"]["pc_service_pois"] = r.get("service_pois", "")
+    f["properties"]["pc_school_per_1000"] = r.get("school_per_1000", "")
+    f["properties"]["pc_pharmacy_per_1000"] = r.get("pharmacy_per_1000", "")
+    f["properties"]["pc_park_per_1000"] = r.get("park_per_1000", "")
+    f["properties"]["pc_bakery_per_1000"] = r.get("bakery_per_1000", "")
+pc_areas_fc = pc_areas_json
 
 heat_leg_html = "".join(
     f'<span><span class="sq" style="background:{c};border-color:#8c2d04"></span>{lab}</span>'
@@ -239,6 +255,7 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <label><input type="checkbox" id="cb-addr" checked><span class="dot" style="background:#42a5f5"></span>نقطهٔ آدرس</label>
 <label><input type="checkbox" id="cb-gap" checked><span class="dot" style="background:#e53935"></span>آدرس بدون قطعهٔ ساختمان</label>
 <label><input type="checkbox" id="cb-gapnb" checked><span class="sq" style="background:#de2d26"></span>شکاف خدمات (محله)</label>
+<label><input type="checkbox" id="cb-pc" checked><span class="sq" style="background:#1f78b4"></span>خدمت به ازای جمعیت (محله)</label>
 </div>
 <div id="bar3">
 <label><input type="checkbox" id="cb-heat" checked><span class="sq" style="background:#feb24c;border-color:#b10026"></span>شدت امکانات و خدمات (سلول __CELLM__ متری)</label>
@@ -248,7 +265,7 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__;
+var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__, PCAREA=__PERCAP__;
 var map=L.map('map').setView([35.6566,51.3625],14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
 var bd=L.geoJSON(BD,{style:{color:'#c0392b',weight:3,fill:false,dashArray:'6 4'}}).addTo(map);
@@ -263,10 +280,10 @@ L.geoJSON(AR,{style:{color:'#2c3e50',weight:1.2,fillOpacity:0},onEachFeature:fun
 var HEAT=__HEAT__, HB=__HB__, HC=__HC__, CELLM=__CELLM__;
 map.createPane('heatPane'); map.getPane('heatPane').style.zIndex=350;
 function heatColor(n){for(var i=0;i<HB.length;i++){if(n<=HB[i])return HC[i];}return HC[HC.length-1];}
-var LAY={heat:true,bld:true,walk:true,addr:true,gap:true,gapnb:true};
+var LAY={heat:true,bld:true,walk:true,addr:true,gap:true,gapnb:true,pc:true};
 var heatG=L.layerGroup().addTo(map), bldG=L.layerGroup().addTo(map), walkG=L.layerGroup().addTo(map),
-    addrG=L.layerGroup().addTo(map), gapG=L.layerGroup().addTo(map), gapAreaG=L.layerGroup().addTo(map);
-var heatAll=[], bldAll=[], walkAll=[], addrAll=[], gapAll=[], gapAreaAll=[];
+    addrG=L.layerGroup().addTo(map), gapG=L.layerGroup().addTo(map), gapAreaG=L.layerGroup().addTo(map), pcAreaG=L.layerGroup().addTo(map);
+var heatAll=[], bldAll=[], walkAll=[], addrAll=[], gapAll=[], gapAreaAll=[], pcAreaAll=[];
 L.geoJSON(HEAT,{pane:'heatPane',style:function(f){return {color:'#662506',weight:.4,
     fillColor:heatColor(f.properties.per_km2),fillOpacity:.68};},onEachFeature:function(f,l){
   var p=f.properties;
@@ -283,6 +300,14 @@ L.geoJSON(GAPAREA,{style:function(f){return {color:'#7f0000',weight:1.5,fillColo
   l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>نمرهٔ شکاف: '+p.gap_score+'<br>خدمت در کیلومترمربع: '+p.gap_service_per_km2+'<br>تعداد خدمت: '+p.gap_service_pois+'<br>پوشش همهٔ خدمات در ۴۰۰ متر: '+p.gap_any_pct_400+'٪<br>شکاف‌ها: '+(p.gap_zero_types||'-')+'</div>');
   l.bindTooltip(p.name+' — نمرهٔ شکاف '+p.gap_score,{sticky:true});
   l._nb=p.name||''; gapAreaAll.push(l);
+}});
+/* ---- per-capita service density by neighbourhood ---- */
+function pcColor(n){var bins=[2,3,4,5,6,8],cols=["#f7fbff","#deebf7","#c6dbef","#9ecae1","#6baed6","#3182bd"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+L.geoJSON(PCAREA,{style:function(f){return {color:'#08519c',weight:1.5,fillColor:pcColor(f.properties.pc_service_per_1000||0),fillOpacity:.42};},onEachFeature:function(f,l){
+  var p=f.properties;
+  l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>جمعیت: '+p.pc_population+'<br>خدمت: '+p.pc_service_pois+'<br>خدمت به ازای ۱۰۰۰ نفر: '+p.pc_service_per_1000+'<br>مدرسه/۱۰۰۰: '+p.pc_school_per_1000+'<br>داروخانه/۱۰۰۰: '+p.pc_pharmacy_per_1000+'<br>پارک/۱۰۰۰: '+p.pc_park_per_1000+'<br>نانوایی/۱۰۰۰: '+p.pc_bakery_per_1000+'</div>');
+  l.bindTooltip(p.name+' — '+p.pc_service_per_1000+' خدمت به ازای ۱۰۰۰ نفر',{sticky:true});
+  l._nb=p.name||''; pcAreaAll.push(l);
 }});
 /* ---- building footprints */
 L.geoJSON(BLD,{style:{color:'#4e342e',weight:1.2,fillColor:'#a1887f',fillOpacity:.7},onEachFeature:function(f,l){
@@ -338,13 +363,13 @@ function draw(){
   cluster.clearLayers();
   for(var i in markers){ var m=markers[i];
     if(active[m._g] && (!nbActive || m._nb===nbActive)) cluster.addLayer(m); }
-  [[heatG,heatAll,'heat'],[bldG,bldAll,'bld'],[walkG,walkAll,'walk'],[addrG,addrAll,'addr'],[gapG,gapAll,'gap'],[gapAreaG,gapAreaAll,'gapnb']].forEach(function(t){
+  [[heatG,heatAll,'heat'],[bldG,bldAll,'bld'],[walkG,walkAll,'walk'],[addrG,addrAll,'addr'],[gapG,gapAll,'gap'],[gapAreaG,gapAreaAll,'gapnb'],[pcAreaG,pcAreaAll,'pc']].forEach(function(t){
     t[0].clearLayers();
     if(!LAY[t[2]]) return;
     t[1].forEach(function(l){ if(!nbActive || l._nb===nbActive) t[0].addLayer(l); });
   });
 }
-['heat','bld','walk','addr','gap','gapnb'].forEach(function(k){
+['heat','bld','walk','addr','gap','gapnb','pc'].forEach(function(k){
   var cb=document.getElementById('cb-'+k);
   cb.onchange=function(e){ LAY[k]=e.target.checked; draw(); };
 });
@@ -368,6 +393,7 @@ map_html = (map_html.replace("__DATA__", json.dumps(pts, ensure_ascii=False))
             .replace("__WALKKM__", format(walk_stats["walk_km"], ","))
             .replace("__GAPS__", format(walk_stats["addresses_without_building"], ","))
             .replace("__GAPAREA__", json.dumps(gap_areas_fc, ensure_ascii=False))
+            .replace("__PERCAP__", json.dumps(pc_areas_fc, ensure_ascii=False))
             .replace("__HEATLEG__", "تراکم خدمت (در کیلومترمربع): " + heat_leg_html))
 open("out/region17_map.html", "w", encoding="utf-8").write(map_html)
 

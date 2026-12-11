@@ -1,0 +1,142 @@
+{
+ "neighbourhoods": 14,
+ "weights": {
+  "walk_km_per_km2": 0.4,
+  "intersections_per_km2": 0.3,
+  "service_proximity_pct_400": 0.3
+ },
+ "highest": [
+  {
+   "neighbourhood": "وصفنارد",
+   "area_km2": 0.65,
+   "walk_km": 7.33,
+   "walk_km_per_km2": 11.3,
+   "intersections": 48,
+   "intersections_per_km2": 74.0,
+   "service_proximity_pct_400": 100.0,
+   "walk_norm": 1.0,
+   "intersections_norm": 1.0,
+   "service_norm": 1.0,
+   "walkability_index": 1.0
+  },
+  {
+   "neighbourhood": "امام زاده حسن",
+   "area_km2": 0.63,
+   "walk_km": 5.87,
+   "walk_km_per_km2": 9.3,
+   "intersections": 32,
+   "intersections_per_km2": 50.7,
+   "service_proximity_pct_400": 100.0,
+   "walk_norm": 0.823,
+   "intersections_norm": 0.685,
+   "service_norm": 1.0,
+   "walkability_index": 0.835
+  },
+  {
+   "neighbourhood": "یافت آباد شمالی",
+   "area_km2": 1.23,
+   "walk_km": 10.24,
+   "walk_km_per_km2": 8.32,
+   "intersections": 27,
+   "intersections_per_km2": 22.0,
+   "service_proximity_pct_400": 100.0,
+   "walk_norm": 0.736,
+   "intersections_norm": 0.297,
+   "service_norm": 1.0,
+   "walkability_index": 0.684
+  },
+  {
+   "neighbourhood": "باغ خزانه",
+   "area_km2": 0.62,
+   "walk_km": 2.34,
+   "walk_km_per_km2": 3.79,
+   "intersections": 14,
+   "intersections_per_km2": 22.7,
+   "service_proximity_pct_400": 100.0,
+   "walk_norm": 0.335,
+   "intersections_norm": 0.307,
+   "service_norm": 1.0,
+   "walkability_index": 0.526
+  },
+  {
+   "neighbourhood": "آذری",
+   "area_km2": 0.54,
+   "walk_km": 2.33,
+   "walk_km_per_km2": 4.33,
+   "intersections": 7,
+   "intersections_per_km2": 13.0,
+   "service_proximity_pct_400": 100.0,
+   "walk_norm": 0.383,
+   "intersections_norm": 0.176,
+   "service_norm": 1.0,
+   "walkability_index": 0.506
+  }
+ ],
+ "lowest": [
+  {
+   "neighbourhood": "ابوذر شرقی",
+   "area_km2": 0.41,
+   "walk_km": 0.98,
+   "walk_km_per_km2": 2.38,
+   "intersections": 1,
+   "intersections_per_km2": 2.4,
+   "service_proximity_pct_400": 100.0,
+   "walk_norm": 0.211,
+   "intersections_norm": 0.032,
+   "service_norm": 1.0,
+   "walkability_index": 0.394
+  },
+  {
+   "neighbourhood": "سجاد",
+   "area_km2": 0.58,
+   "walk_km": 0.37,
+   "walk_km_per_km2": 0.64,
+   "intersections": 2,
+   "intersections_per_km2": 3.4,
+   "service_proximity_pct_400": 100.0,
+   "walk_norm": 0.057,
+   "intersections_norm": 0.046,
+   "service_norm": 1.0,
+   "walkability_index": 0.336
+  },
+  {
+   "neighbourhood": "جلیلی",
+   "area_km2": 0.37,
+   "walk_km": 0.28,
+   "walk_km_per_km2": 0.75,
+   "intersections": 0,
+   "intersections_per_km2": 0.0,
+   "service_proximity_pct_400": 100.0,
+   "walk_norm": 0.066,
+   "intersections_norm": 0.0,
+   "service_norm": 1.0,
+   "walkability_index": 0.327
+  },
+  {
+   "neighbourhood": "گلچین",
+   "area_km2": 0.51,
+   "walk_km": 0.0,
+   "walk_km_per_km2": 0.0,
+   "intersections": 0,
+   "intersections_per_km2": 0.0,
+   "service_proximity_pct_400": 99.5,
+   "walk_norm": 0.0,
+   "intersections_norm": 0.0,
+   "service_norm": 0.912,
+   "walkability_index": 0.274
+  },
+  {
+   "neighbourhood": "زمزم",
+   "area_km2": 0.6,
+   "walk_km": 1.09,
+   "walk_km_per_km2": 1.81,
+   "intersections": 12,
+   "intersections_per_km2": 19.9,
+   "service_proximity_pct_400": 94.3,
+   "walk_norm": 0.16,
+   "intersections_norm": 0.269,
+   "service_norm": 0.0,
+   "walkability_index": 0.145
+  }
+ ]
+}

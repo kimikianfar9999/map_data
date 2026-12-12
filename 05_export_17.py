@@ -216,6 +216,53 @@ for f in pc_areas_json["features"]:
     f["properties"]["pc_bakery_per_1000"] = r.get("bakery_per_1000", "")
 pc_areas_fc = pc_areas_json
 
+# ---- equity, network quality, transit stops, isochrones
+def num(d, k, default=0.0):
+    try:
+        return float(d.get(k, "") or default)
+    except (TypeError, ValueError):
+        return default
+
+eq_rows = list(csv.DictReader(open("out/region17_equity.csv", encoding="utf-8-sig")))
+eq_by = {r["neighbourhood"]: r for r in eq_rows}
+nq_rows = list(csv.DictReader(open("out/region17_network_quality.csv", encoding="utf-8-sig")))
+nq_by = {r["neighbourhood"]: r for r in nq_rows}
+transit_fc = json.load(open("out/region17_transit_stops.geojson"))
+iso_fc = json.load(open("out/region17_isochrones.geojson"))
+
+def round_geom(g, nd=5):
+    if g["type"] == "GeometryCollection":
+        return {"type": g["type"], "geometries": [round_geom(x, nd) for x in g["geometries"]]}
+    def rr(c):
+        if isinstance(c[0], (int, float)):
+            return [round(c[0], nd), round(c[1], nd)]
+        return [rr(x) for x in c]
+    return {"type": g["type"], "coordinates": rr(g["coordinates"])}
+
+for f in iso_fc["features"]:
+    f["geometry"] = round_geom(f["geometry"])
+
+eq_areas_json = json.loads(json.dumps(areas_json))
+for f in eq_areas_json["features"]:
+    r = eq_by.get(f["properties"]["name"], {})
+    f["properties"]["eq_priority"] = num(r, "priority_score")
+    f["properties"]["eq_deficit"] = num(r, "coverage_deficit")
+    f["properties"]["eq_population"] = r.get("population", "")
+    f["properties"]["eq_service_per_1000"] = num(r, "service_per_1000")
+    f["properties"]["eq_coverage_5min"] = num(r, "isochrone_5min_pct")
+    f["properties"]["eq_services_to_median"] = r.get("services_to_median", "")
+eq_areas_fc = eq_areas_json
+
+nq_areas_json = json.loads(json.dumps(areas_json))
+for f in nq_areas_json["features"]:
+    r = nq_by.get(f["properties"]["name"], {})
+    f["properties"]["nq_dead_pct"] = num(r, "dead_end_length_pct")
+    f["properties"]["nq_dead_per_km2"] = num(r, "dead_end_per_km2")
+    f["properties"]["nq_nodes"] = r.get("nodes", "")
+    f["properties"]["nq_unnamed_pct"] = num(r, "unnamed_edges_pct")
+    f["properties"]["nq_mean_degree"] = r.get("mean_degree", "")
+nq_areas_fc = nq_areas_json
+
 heat_leg_html = "".join(
     f'<span><span class="sq" style="background:{c};border-color:#8c2d04"></span>{lab}</span>'
     for c, lab in zip(heat_stats["colors"], heat_stats["legend"]))
@@ -237,11 +284,14 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 #bar2 label{display:inline-block;margin-left:16px;white-space:nowrap;cursor:pointer}
 #bar3{padding:5px 16px;background:#fff;border-bottom:1px solid #ddd;font-size:12px;line-height:2.1}
 #bar3 label{display:inline-block;margin-left:16px;white-space:nowrap;cursor:pointer}
+#bar4{padding:5px 16px;background:#fff;border-bottom:1px solid #ddd;font-size:12px;line-height:2.1}
+#bar4 label{display:inline-block;margin-left:16px;white-space:nowrap;cursor:pointer}
+#bar4 select{padding:2px 4px;font-family:inherit;font-size:12px}
 #bar3 .lg{margin-right:6px;color:#444}
 #bar3 .lg span{display:inline-block;margin-left:12px;white-space:nowrap}
 .sq{display:inline-block;width:12px;height:12px;border:1px solid #555;margin-left:4px;vertical-align:-1px}
 .ln{display:inline-block;width:14px;height:3px;margin-left:4px;vertical-align:3px}
-#map{height:calc(100vh - 240px)}
+#map{height:calc(100vh - 300px)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px}
 .pop{font-size:12px;line-height:1.7}
 .pop b{font-size:13px}
@@ -261,11 +311,19 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <label><input type="checkbox" id="cb-heat" checked><span class="sq" style="background:#feb24c;border-color:#b10026"></span>شدت امکانات و خدمات (سلول __CELLM__ متری)</label>
 <span class="lg">__HEATLEG__</span>
 </div>
+<div id="bar4">
+<label><input type="checkbox" id="cb-iso" checked><span class="sq" style="background:#e6550d;border-color:#8c2d04"></span>ایزوکرون پیاده (شبکهٔ معابر)</label>
+<label>خدمت: <select id="iso-sv"><option>همه خدمات</option><option>مدرسه</option><option>داروخانه</option><option>پارک</option><option>نانوایی</option></select></label>
+<label>دقیقه: <select id="iso-min"><option>5</option><option selected>10</option><option>15</option></select></label>
+<label><input type="checkbox" id="cb-transit" checked><span class="dot" style="background:#9c27b0"></span>ایستگاه حمل‌ونقل عمومی</label>
+<label><input type="checkbox" id="cb-eq" checked><span class="sq" style="background:#6a51a3"></span>اولویت عدالت دسترسی (محله)</label>
+<label><input type="checkbox" id="cb-nq" checked><span class="sq" style="background:#238443"></span>سهم بن‌بست از طول معبر (محله)</label>
+</div>
 <div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__, PCAREA=__PERCAP__;
+var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__, PCAREA=__PERCAP__, ISO=__ISO__, TRANSIT=__TRANSIT__, EQAREA=__EQAREA__, NQAREA=__NQAREA__;
 var map=L.map('map').setView([35.6566,51.3625],14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
 var bd=L.geoJSON(BD,{style:{color:'#c0392b',weight:3,fill:false,dashArray:'6 4'}}).addTo(map);
@@ -280,10 +338,29 @@ L.geoJSON(AR,{style:{color:'#2c3e50',weight:1.2,fillOpacity:0},onEachFeature:fun
 var HEAT=__HEAT__, HB=__HB__, HC=__HC__, CELLM=__CELLM__;
 map.createPane('heatPane'); map.getPane('heatPane').style.zIndex=350;
 function heatColor(n){for(var i=0;i<HB.length;i++){if(n<=HB[i])return HC[i];}return HC[HC.length-1];}
-var LAY={heat:true,bld:true,walk:true,addr:true,gap:true,gapnb:true,pc:true};
+var LAY={heat:true,bld:true,walk:true,addr:true,gap:true,gapnb:true,pc:true,transit:true,eq:true,nq:true,iso:true};
 var heatG=L.layerGroup().addTo(map), bldG=L.layerGroup().addTo(map), walkG=L.layerGroup().addTo(map),
-    addrG=L.layerGroup().addTo(map), gapG=L.layerGroup().addTo(map), gapAreaG=L.layerGroup().addTo(map), pcAreaG=L.layerGroup().addTo(map);
-var heatAll=[], bldAll=[], walkAll=[], addrAll=[], gapAll=[], gapAreaAll=[], pcAreaAll=[];
+    addrG=L.layerGroup().addTo(map), gapG=L.layerGroup().addTo(map), gapAreaG=L.layerGroup().addTo(map), pcAreaG=L.layerGroup().addTo(map),
+    transitG=L.layerGroup().addTo(map), eqAreaG=L.layerGroup().addTo(map), nqAreaG=L.layerGroup().addTo(map);
+var heatAll=[], bldAll=[], walkAll=[], addrAll=[], gapAll=[], gapAreaAll=[], pcAreaAll=[], transitAll=[], eqAreaAll=[], nqAreaAll=[];
+/* ---- pedestrian isochrones (5/10/15 min), one service at a time ---- */
+var isoG=L.layerGroup().addTo(map), isoService='همه خدمات', isoMin=10;
+function drawIso(){
+  isoG.clearLayers();
+  ISO.features.forEach(function(f){
+    var p=f.properties;
+    if(p.service!==isoService || p.minutes!==isoMin) return;
+    L.geoJSON(f,{style:{color:'#8c2d04',weight:2,fillColor:'#e6550d',fillOpacity:.22},onEachFeature:function(f2,l){
+      l.bindPopup('<div class="pop"><b>ایزوکرون '+p.minutes+' دقیقه — '+p.service+'</b><br>مساحت: '+p.area_km2+' کیلومترمربع'+
+        '<br>شعاع پیاده‌روی: '+p.reach_m+' متر (سرعت '+p.walk_speed_m_per_min+' متر در دقیقه)'+
+        '<br>مبدأ: '+p.sources+' نقطه<br>یال استفاده‌شده: '+p.network_edges_used+'</div>');
+      l.bindTooltip('ایزوکرون '+p.minutes+' دقیقه — '+p.service,{sticky:true});
+    }}).addTo(isoG);
+  });
+}
+drawIso();
+document.getElementById('iso-sv').onchange=function(e){isoService=e.target.value;drawIso();};
+document.getElementById('iso-min').onchange=function(e){isoMin=+e.target.value;drawIso();};
 L.geoJSON(HEAT,{pane:'heatPane',style:function(f){return {color:'#662506',weight:.4,
     fillColor:heatColor(f.properties.per_km2),fillOpacity:.68};},onEachFeature:function(f,l){
   var p=f.properties;
@@ -309,6 +386,36 @@ L.geoJSON(PCAREA,{style:function(f){return {color:'#08519c',weight:1.5,fillColor
   l.bindTooltip(p.name+' — '+p.pc_service_per_1000+' خدمت به ازای ۱۰۰۰ نفر',{sticky:true});
   l._nb=p.name||''; pcAreaAll.push(l);
 }});
+/* ---- equity priority by neighbourhood ---- */
+function eqColor(n){var bins=[10,15,20,25,30],cols=["#f2f0f7","#dadaeb","#bcbddc","#9e9ac8","#807dba","#6a51a3"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+L.geoJSON(EQAREA,{style:function(f){return {color:'#54278f',weight:1.5,fillColor:eqColor(f.properties.eq_priority||0),fillOpacity:.45};},onEachFeature:function(f,l){
+  var p=f.properties;
+  l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>اولویت عدالت: '+p.eq_priority+'<br>کمبود پوشش: '+p.eq_deficit+
+    '<br>پوشش ۵ دقیقه (ایزوکرون): '+p.eq_coverage_5min+'٪<br>جمعیت: '+p.eq_population+
+    '<br>خدمت به ازای ۱۰۰۰ نفر: '+p.eq_service_per_1000+'<br>خدمت لازم برای رسیدن به میانه: '+p.eq_services_to_median+'</div>');
+  l.bindTooltip(p.name+' — اولویت عدالت '+p.eq_priority,{sticky:true});
+  l._nb=p.name||''; eqAreaAll.push(l);
+}});
+/* ---- network quality: dead-end share by neighbourhood ---- */
+function nqColor(n){var bins=[5,10,15,20],cols=["#ffffcc","#c2e699","#78c679","#238443","#004529"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+L.geoJSON(NQAREA,{style:function(f){return {color:'#004529',weight:1.5,fillColor:nqColor(f.properties.nq_dead_pct||0),fillOpacity:.45};},onEachFeature:function(f,l){
+  var p=f.properties;
+  l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>سهم بن‌بست از طول معبر: '+p.nq_dead_pct+'٪'+
+    '<br>بن‌بست در کیلومترمربع: '+p.nq_dead_per_km2+'<br>گره‌ها: '+p.nq_nodes+
+    '<br>قطعهٔ بی‌نام: '+p.nq_unnamed_pct+'٪<br>میانگین درجه: '+p.nq_mean_degree+'</div>');
+  l.bindTooltip(p.name+' — بن‌بست '+p.nq_dead_pct+'٪ از طول',{sticky:true});
+  l._nb=p.name||''; nqAreaAll.push(l);
+}});
+/* ---- public transport stops ---- */
+TRANSIT.features.forEach(function(f){
+  var p=f.properties, ll=[f.geometry.coordinates[1],f.geometry.coordinates[0]];
+  var m=L.circleMarker(ll,{radius:5,color:'#4a148c',weight:1.5,fillColor:'#9c27b0',fillOpacity:.95});
+  m.bindPopup('<div class="pop"><b>'+(p.name||'(بدون نام)')+'</b><br>نوع: '+p.kind+
+    (p.ref?'<br>کد خط: '+p.ref:'')+(p.shelter?'<br>سرپوشیده: '+p.shelter:'')+
+    (p.neighbourhood?'<br>محله: '+p.neighbourhood:'')+'<br>'+p.osm_id+'</div>');
+  m.bindTooltip((p.name||p.kind),{sticky:true});
+  m._nb=p.neighbourhood||''; transitAll.push(m);
+});
 /* ---- building footprints */
 L.geoJSON(BLD,{style:{color:'#4e342e',weight:1.2,fillColor:'#a1887f',fillOpacity:.7},onEachFeature:function(f,l){
   var p=f.properties, a=[p['addr:street'],p['addr:housenumber']].filter(Boolean).join('، ');
@@ -363,15 +470,17 @@ function draw(){
   cluster.clearLayers();
   for(var i in markers){ var m=markers[i];
     if(active[m._g] && (!nbActive || m._nb===nbActive)) cluster.addLayer(m); }
-  [[heatG,heatAll,'heat'],[bldG,bldAll,'bld'],[walkG,walkAll,'walk'],[addrG,addrAll,'addr'],[gapG,gapAll,'gap'],[gapAreaG,gapAreaAll,'gapnb'],[pcAreaG,pcAreaAll,'pc']].forEach(function(t){
+  [[heatG,heatAll,'heat'],[bldG,bldAll,'bld'],[walkG,walkAll,'walk'],[addrG,addrAll,'addr'],[gapG,gapAll,'gap'],[gapAreaG,gapAreaAll,'gapnb'],[pcAreaG,pcAreaAll,'pc'],[transitG,transitAll,'transit'],[eqAreaG,eqAreaAll,'eq'],[nqAreaG,nqAreaAll,'nq']].forEach(function(t){
     t[0].clearLayers();
     if(!LAY[t[2]]) return;
     t[1].forEach(function(l){ if(!nbActive || l._nb===nbActive) t[0].addLayer(l); });
   });
 }
-['heat','bld','walk','addr','gap','gapnb','pc'].forEach(function(k){
+['heat','bld','walk','addr','gap','gapnb','pc','transit','eq','nq','iso'].forEach(function(k){
   var cb=document.getElementById('cb-'+k);
-  cb.onchange=function(e){ LAY[k]=e.target.checked; draw(); };
+  cb.onchange=function(e){ LAY[k]=e.target.checked;
+    if(k==='iso'){ if(e.target.checked){map.addLayer(isoG);}else{map.removeLayer(isoG);} return; }
+    draw(); };
 });
 draw();
 </script></body></html>"""
@@ -394,7 +503,11 @@ map_html = (map_html.replace("__DATA__", json.dumps(pts, ensure_ascii=False))
             .replace("__GAPS__", format(walk_stats["addresses_without_building"], ","))
             .replace("__GAPAREA__", json.dumps(gap_areas_fc, ensure_ascii=False))
             .replace("__PERCAP__", json.dumps(pc_areas_fc, ensure_ascii=False))
-            .replace("__HEATLEG__", "تراکم خدمت (در کیلومترمربع): " + heat_leg_html))
+            .replace("__HEATLEG__", "تراکم خدمت (در کیلومترمربع): " + heat_leg_html)
+            .replace("__ISO__", json.dumps(iso_fc, ensure_ascii=False))
+            .replace("__TRANSIT__", json.dumps(transit_fc, ensure_ascii=False))
+            .replace("__EQAREA__", json.dumps(eq_areas_fc, ensure_ascii=False))
+            .replace("__NQAREA__", json.dumps(nq_areas_fc, ensure_ascii=False)))
 open("out/region17_map.html", "w", encoding="utf-8").write(map_html)
 
 # ---------------------------------------------------------------- report

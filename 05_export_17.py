@@ -318,6 +318,7 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <label><input type="checkbox" id="cb-transit" checked><span class="dot" style="background:#9c27b0"></span>ایستگاه حمل‌ونقل عمومی</label>
 <label><input type="checkbox" id="cb-eq" checked><span class="sq" style="background:#6a51a3"></span>اولویت عدالت دسترسی (محله)</label>
 <label><input type="checkbox" id="cb-nq" checked><span class="sq" style="background:#238443"></span>سهم بن‌بست از طول معبر (محله)</label>
+<label><input type="checkbox" id="cb-sat"><span class="sq" style="background:#6d4c41"></span>تصویر ماهواره‌ای</label>
 </div>
 <div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -325,7 +326,12 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <script>
 var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__, PCAREA=__PERCAP__, ISO=__ISO__, TRANSIT=__TRANSIT__, EQAREA=__EQAREA__, NQAREA=__NQAREA__;
 var map=L.map('map').setView([35.6566,51.3625],14);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+var baseStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'نقشهٔ پایه: &copy; Esri، HERE، OpenStreetMap'}).addTo(map);
+var baseSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'تصویر: &copy; Esri، Maxar، Earthstar Geographics'});
+document.getElementById('cb-sat').onchange=function(e){
+  if(e.target.checked){ map.removeLayer(baseStreet); baseSat.addTo(map); }
+  else { map.removeLayer(baseSat); baseStreet.addTo(map); }
+};
 var bd=L.geoJSON(BD,{style:{color:'#c0392b',weight:3,fill:false,dashArray:'6 4'}}).addTo(map);
 map.fitBounds(bd.getBounds());
 L.geoJSON(AR,{interactive:false,style:{color:'#2c3e50',weight:1.2,fillOpacity:0.05}}).addTo(map);

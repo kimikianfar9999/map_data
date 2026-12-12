@@ -310,7 +310,7 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 .pop{font-size:12px;line-height:1.7}
 .pop b{font-size:13px}
 </style></head><body>
-<div id="head"><b>داده‌های منطقه ۱۷ شهرداری تهران</b> &nbsp;|&nbsp; __N__ رکورد &nbsp;|&nbsp; منبع: OpenStreetMap<br><span style="font-size:12px">__BLCNT__ قطعهٔ ساختمان، __WALKKM__ کیلومتر مسیر پیاده و __GAPS__ نقطهٔ آدرس بدون قطعهٔ ساختمان. لایهٔ حرارتی: __HEATSV__ امکانات و خدمات در __HEATN__ سلول __CELLM__ متری. جمعیت برآوردی: __BPPOP__ نفر در __BPN__ ساختمان؛ برآورد فقط برای ساختمان‌های نقشه‌شده است. خطوط خاکستری مرز محله‌ها است.</span></div>
+<div id="head"><b>داده‌های منطقه ۱۷ شهرداری تهران</b> &nbsp;|&nbsp; __N__ رکورد &nbsp;|&nbsp; منبع: OpenStreetMap<br><span style="font-size:12px">__BLCNT__ قطعهٔ ساختمان، __WALKKM__ کیلومتر مسیر پیاده و __GAPS__ نقطهٔ آدرس بدون قطعهٔ ساختمان. لایهٔ حرارتی: __HEATSV__ امکانات و خدمات در __HEATN__ سلول __CELLM__ متری. جمعیت برآوردی: __BPPOP__ نفر در __BPN__ ساختمان مسکونی؛ بقیهٔ جمعیت قطعهٔ مسکونی در OSM ندارد. برآورد فقط برای ساختمان‌های نقشه‌شده است. خطوط خاکستری مرز محله‌ها است.</span></div>
 <div id="bar"></div>
 <div id="bar2">
 <label>محله: <select id="nb"><option value="">همه</option></select></label>
@@ -440,12 +440,14 @@ L.geoJSON(GREENAREA,{style:function(f){return {color:'#00441b',weight:1.5,fillCo
   l._nb=p.name||''; greenAreaAll.push(l);
 }});
 /* ---- estimated building population ---- */
-function bpopColor(n){var bins=[100,300,800,2000,5000],cols=["#ffffb2","#fed976","#feb24c","#fd8d3c","#f16913","#a63603"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+function bpopColor(n){var bins=[5,15,40,100,250],cols=["#ffffb2","#fed976","#feb24c","#fd8d3c","#f16913","#a63603"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
 L.geoJSON(BPOP,{style:function(f){return {color:'#7f2704',weight:1,fillColor:bpopColor(f.properties.population_estimate||0),fillOpacity:.8};},onEachFeature:function(f,l){
   var p=f.properties;
   l.bindPopup('<div class="pop"><b>'+(p.name||'ساختمان')+'</b><br>جمعیت برآوردی: '+Math.round(p.population_estimate)+' نفر'+
-    '<br>دسته: '+p.band+'<br>مساحت قطعه: '+p.area_m2+' مترمربع'+(p.levels?'<br>طبقات: '+p.levels:'')+
-    '<br>سطح زیربنا: '+p.floor_area+' مترمربع'+(p.neighbourhood?'<br>محله: '+p.neighbourhood:'')+'<br>'+p.osm_id+'</div>');
+    '<br>دسته: '+p.band+'<br>کاربری: '+p.residential_type+' (برچسب: '+p.building_tag+')'+
+    '<br>مساحت قطعه: '+p.area_m2+' مترمربع'+(p.levels?'<br>طبقات: '+p.levels:'')+
+    '<br>سطح زیربنا: '+p.floor_area+' مترمربع'+(p.cap_applied==='بله'?'<br><b>سقف ظرفیت اعمال شد</b>':'')+
+    (p.neighbourhood?'<br>محله: '+p.neighbourhood:'')+'<br>'+p.osm_id+'</div>');
   l.bindTooltip((p.name||'ساختمان')+' — برآورد '+Math.round(p.population_estimate)+' نفر',{sticky:true});
   l._nb=p.neighbourhood||''; bpopAll.push(l);
 }});

@@ -263,6 +263,20 @@ for f in nq_areas_json["features"]:
     f["properties"]["nq_mean_degree"] = r.get("mean_degree", "")
 nq_areas_fc = nq_areas_json
 
+gr_rows = list(csv.DictReader(open("out/region17_green_percapita.csv", encoding="utf-8-sig")))
+gr_by = {r["neighbourhood"]: r for r in gr_rows}
+gr_areas_json = json.loads(json.dumps(areas_json))
+for f in gr_areas_json["features"]:
+    r = gr_by.get(f["properties"]["name"], {})
+    f["properties"]["gr_m2_per_person"] = num(r, "green_m2_per_person")
+    f["properties"]["gr_population"] = r.get("population", "")
+    f["properties"]["gr_area_ha"] = num(r, "green_area_ha")
+    f["properties"]["gr_sites"] = r.get("green_sites", "")
+    f["properties"]["gr_sites_per_1000"] = num(r, "green_sites_per_1000")
+gr_areas_fc = gr_areas_json
+bpop_fc = json.load(open("out/region17_building_population.geojson"))
+bpop_stats = json.load(open("out/region17_building_population_stats.json"))
+
 heat_leg_html = "".join(
     f'<span><span class="sq" style="background:{c};border-color:#8c2d04"></span>{lab}</span>'
     for c, lab in zip(heat_stats["colors"], heat_stats["legend"]))
@@ -296,7 +310,7 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 .pop{font-size:12px;line-height:1.7}
 .pop b{font-size:13px}
 </style></head><body>
-<div id="head"><b>داده‌های منطقه ۱۷ شهرداری تهران</b> &nbsp;|&nbsp; __N__ رکورد &nbsp;|&nbsp; منبع: OpenStreetMap<br><span style="font-size:12px">__BLCNT__ قطعهٔ ساختمان، __WALKKM__ کیلومتر مسیر پیاده و __GAPS__ نقطهٔ آدرس بدون قطعهٔ ساختمان. لایهٔ حرارتی: __HEATSV__ امکانات و خدمات در __HEATN__ سلول __CELLM__ متری. خطوط خاکستری مرز محله‌ها است.</span></div>
+<div id="head"><b>داده‌های منطقه ۱۷ شهرداری تهران</b> &nbsp;|&nbsp; __N__ رکورد &nbsp;|&nbsp; منبع: OpenStreetMap<br><span style="font-size:12px">__BLCNT__ قطعهٔ ساختمان، __WALKKM__ کیلومتر مسیر پیاده و __GAPS__ نقطهٔ آدرس بدون قطعهٔ ساختمان. لایهٔ حرارتی: __HEATSV__ امکانات و خدمات در __HEATN__ سلول __CELLM__ متری. جمعیت برآوردی: __BPPOP__ نفر در __BPN__ ساختمان؛ برآورد فقط برای ساختمان‌های نقشه‌شده است. خطوط خاکستری مرز محله‌ها است.</span></div>
 <div id="bar"></div>
 <div id="bar2">
 <label>محله: <select id="nb"><option value="">همه</option></select></label>
@@ -319,12 +333,14 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <label><input type="checkbox" id="cb-eq" checked><span class="sq" style="background:#6a51a3"></span>اولویت عدالت دسترسی (محله)</label>
 <label><input type="checkbox" id="cb-nq" checked><span class="sq" style="background:#238443"></span>سهم بن‌بست از طول معبر (محله)</label>
 <label><input type="checkbox" id="cb-sat"><span class="sq" style="background:#6d4c41"></span>تصویر ماهواره‌ای</label>
+<label><input type="checkbox" id="cb-green" checked><span class="sq" style="background:#31a354"></span>فضای سبز به ازای جمعیت (محله)</label>
+<label><input type="checkbox" id="cb-bpop" checked><span class="sq" style="background:#f16913"></span>جمعیت برآوردی ساختمان‌ها</label>
 </div>
 <div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__, PCAREA=__PERCAP__, ISO=__ISO__, TRANSIT=__TRANSIT__, EQAREA=__EQAREA__, NQAREA=__NQAREA__;
+var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__, PCAREA=__PERCAP__, ISO=__ISO__, TRANSIT=__TRANSIT__, EQAREA=__EQAREA__, NQAREA=__NQAREA__, GREENAREA=__GREENAREA__, BPOP=__BPOP__, BPOPSTAT=__BPOPSTAT__;
 var map=L.map('map').setView([35.6566,51.3625],14);
 var baseStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'نقشهٔ پایه: &copy; Esri، HERE، OpenStreetMap'}).addTo(map);
 var baseSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'تصویر: &copy; Esri، Maxar، Earthstar Geographics'});
@@ -344,11 +360,12 @@ L.geoJSON(AR,{style:{color:'#2c3e50',weight:1.2,fillOpacity:0},onEachFeature:fun
 var HEAT=__HEAT__, HB=__HB__, HC=__HC__, CELLM=__CELLM__;
 map.createPane('heatPane'); map.getPane('heatPane').style.zIndex=350;
 function heatColor(n){for(var i=0;i<HB.length;i++){if(n<=HB[i])return HC[i];}return HC[HC.length-1];}
-var LAY={heat:true,bld:true,walk:true,addr:true,gap:true,gapnb:true,pc:true,transit:true,eq:true,nq:true,iso:true};
+var LAY={heat:true,bld:true,walk:true,addr:true,gap:true,gapnb:true,pc:true,transit:true,eq:true,nq:true,iso:true,green:true,bpop:true};
 var heatG=L.layerGroup().addTo(map), bldG=L.layerGroup().addTo(map), walkG=L.layerGroup().addTo(map),
     addrG=L.layerGroup().addTo(map), gapG=L.layerGroup().addTo(map), gapAreaG=L.layerGroup().addTo(map), pcAreaG=L.layerGroup().addTo(map),
-    transitG=L.layerGroup().addTo(map), eqAreaG=L.layerGroup().addTo(map), nqAreaG=L.layerGroup().addTo(map);
-var heatAll=[], bldAll=[], walkAll=[], addrAll=[], gapAll=[], gapAreaAll=[], pcAreaAll=[], transitAll=[], eqAreaAll=[], nqAreaAll=[];
+    transitG=L.layerGroup().addTo(map), eqAreaG=L.layerGroup().addTo(map), nqAreaG=L.layerGroup().addTo(map),
+    greenAreaG=L.layerGroup().addTo(map), bpopG=L.layerGroup().addTo(map);
+var heatAll=[], bldAll=[], walkAll=[], addrAll=[], gapAll=[], gapAreaAll=[], pcAreaAll=[], transitAll=[], eqAreaAll=[], nqAreaAll=[], greenAreaAll=[], bpopAll=[];
 /* ---- pedestrian isochrones (5/10/15 min), one service at a time ---- */
 var isoG=L.layerGroup().addTo(map), isoService='همه خدمات', isoMin=10;
 function drawIso(){
@@ -411,6 +428,26 @@ L.geoJSON(NQAREA,{style:function(f){return {color:'#004529',weight:1.5,fillColor
     '<br>قطعهٔ بی‌نام: '+p.nq_unnamed_pct+'٪<br>میانگین درجه: '+p.nq_mean_degree+'</div>');
   l.bindTooltip(p.name+' — بن‌بست '+p.nq_dead_pct+'٪ از طول',{sticky:true});
   l._nb=p.name||''; nqAreaAll.push(l);
+}});
+/* ---- green space per person by neighbourhood ---- */
+function greenColor(n){var bins=[1,2,4,6,8],cols=["#edf8e9","#c7e9c0","#a1d99b","#74c476","#31a354","#006d2c"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+L.geoJSON(GREENAREA,{style:function(f){return {color:'#00441b',weight:1.5,fillColor:greenColor(f.properties.gr_m2_per_person||0),fillOpacity:.45};},onEachFeature:function(f,l){
+  var p=f.properties;
+  l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>فضای سبز به ازای هر نفر: '+p.gr_m2_per_person+' مترمربع'+
+    '<br>جمعیت: '+p.gr_population+'<br>مساحت فضای سبز: '+p.gr_area_ha+' هکتار<br>تعداد قطعه: '+p.gr_sites+
+    '<br>قطعه به ازای ۱۰۰۰ نفر: '+p.gr_sites_per_1000+'</div>');
+  l.bindTooltip(p.name+' — '+p.gr_m2_per_person+' مترمربع فضای سبز برای هر نفر',{sticky:true});
+  l._nb=p.name||''; greenAreaAll.push(l);
+}});
+/* ---- estimated building population ---- */
+function bpopColor(n){var bins=[100,300,800,2000,5000],cols=["#ffffb2","#fed976","#feb24c","#fd8d3c","#f16913","#a63603"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+L.geoJSON(BPOP,{style:function(f){return {color:'#7f2704',weight:1,fillColor:bpopColor(f.properties.population_estimate||0),fillOpacity:.8};},onEachFeature:function(f,l){
+  var p=f.properties;
+  l.bindPopup('<div class="pop"><b>'+(p.name||'ساختمان')+'</b><br>جمعیت برآوردی: '+Math.round(p.population_estimate)+' نفر'+
+    '<br>دسته: '+p.band+'<br>مساحت قطعه: '+p.area_m2+' مترمربع'+(p.levels?'<br>طبقات: '+p.levels:'')+
+    '<br>سطح زیربنا: '+p.floor_area+' مترمربع'+(p.neighbourhood?'<br>محله: '+p.neighbourhood:'')+'<br>'+p.osm_id+'</div>');
+  l.bindTooltip((p.name||'ساختمان')+' — برآورد '+Math.round(p.population_estimate)+' نفر',{sticky:true});
+  l._nb=p.neighbourhood||''; bpopAll.push(l);
 }});
 /* ---- public transport stops ---- */
 TRANSIT.features.forEach(function(f){
@@ -476,13 +513,13 @@ function draw(){
   cluster.clearLayers();
   for(var i in markers){ var m=markers[i];
     if(active[m._g] && (!nbActive || m._nb===nbActive)) cluster.addLayer(m); }
-  [[heatG,heatAll,'heat'],[bldG,bldAll,'bld'],[walkG,walkAll,'walk'],[addrG,addrAll,'addr'],[gapG,gapAll,'gap'],[gapAreaG,gapAreaAll,'gapnb'],[pcAreaG,pcAreaAll,'pc'],[transitG,transitAll,'transit'],[eqAreaG,eqAreaAll,'eq'],[nqAreaG,nqAreaAll,'nq']].forEach(function(t){
+  [[heatG,heatAll,'heat'],[bldG,bldAll,'bld'],[walkG,walkAll,'walk'],[addrG,addrAll,'addr'],[gapG,gapAll,'gap'],[gapAreaG,gapAreaAll,'gapnb'],[pcAreaG,pcAreaAll,'pc'],[transitG,transitAll,'transit'],[eqAreaG,eqAreaAll,'eq'],[nqAreaG,nqAreaAll,'nq'],[greenAreaG,greenAreaAll,'green'],[bpopG,bpopAll,'bpop']].forEach(function(t){
     t[0].clearLayers();
     if(!LAY[t[2]]) return;
     t[1].forEach(function(l){ if(!nbActive || l._nb===nbActive) t[0].addLayer(l); });
   });
 }
-['heat','bld','walk','addr','gap','gapnb','pc','transit','eq','nq','iso'].forEach(function(k){
+['heat','bld','walk','addr','gap','gapnb','pc','transit','eq','nq','iso','green','bpop'].forEach(function(k){
   var cb=document.getElementById('cb-'+k);
   cb.onchange=function(e){ LAY[k]=e.target.checked;
     if(k==='iso'){ if(e.target.checked){map.addLayer(isoG);}else{map.removeLayer(isoG);} return; }
@@ -513,7 +550,13 @@ map_html = (map_html.replace("__DATA__", json.dumps(pts, ensure_ascii=False))
             .replace("__ISO__", json.dumps(iso_fc, ensure_ascii=False))
             .replace("__TRANSIT__", json.dumps(transit_fc, ensure_ascii=False))
             .replace("__EQAREA__", json.dumps(eq_areas_fc, ensure_ascii=False))
-            .replace("__NQAREA__", json.dumps(nq_areas_fc, ensure_ascii=False)))
+            .replace("__NQAREA__", json.dumps(nq_areas_fc, ensure_ascii=False))
+            .replace("__GREENAREA__", json.dumps(gr_areas_fc, ensure_ascii=False))
+            .replace("__BPOP__", json.dumps(bpop_fc, ensure_ascii=False))
+            .replace("__BPOPSTAT__", json.dumps({"buildings": bpop_stats.get("buildings"),
+                                                   "mean": bpop_stats.get("mean_population_per_building")}, ensure_ascii=False))
+            .replace("__BPPOP__", format(bpop_stats.get("population_covered") or 0, ","))
+            .replace("__BPN__", format(bpop_stats.get("buildings") or 0, ",")))
 open("out/region17_map.html", "w", encoding="utf-8").write(map_html)
 
 # ---------------------------------------------------------------- report

@@ -1,0 +1,102 @@
+{
+ "green_sites": 125,
+ "green_area_m2": 593348,
+ "total_population": 278354,
+ "district_green_m2_per_person": 2.1,
+ "outside_neighbourhoods": 126,
+ "highest": [
+  {
+   "neighbourhood": "وصفنارد",
+   "population": 19735,
+   "green_area_m2": 172230,
+   "green_area_ha": 17.22,
+   "green_m2_per_person": 8.7,
+   "green_sites": 10,
+   "green_sites_per_1000": 0.507
+  },
+  {
+   "neighbourhood": "زهتابی",
+   "population": 19359,
+   "green_area_m2": 108689,
+   "green_area_ha": 10.87,
+   "green_m2_per_person": 5.6,
+   "green_sites": 16,
+   "green_sites_per_1000": 0.826
+  },
+  {
+   "neighbourhood": "زمزم",
+   "population": 10860,
+   "green_area_m2": 50454,
+   "green_area_ha": 5.05,
+   "green_m2_per_person": 4.6,
+   "green_sites": 9,
+   "green_sites_per_1000": 0.829
+  },
+  {
+   "neighbourhood": "بلورسازی",
+   "population": 21145,
+   "green_area_m2": 87186,
+   "green_area_ha": 8.72,
+   "green_m2_per_person": 4.1,
+   "green_sites": 27,
+   "green_sites_per_1000": 1.277
+  },
+  {
+   "neighbourhood": "امام زاده حسن",
+   "population": 14553,
+   "green_area_m2": 44709,
+   "green_area_ha": 4.47,
+   "green_m2_per_person": 3.1,
+   "green_sites": 7,
+   "green_sites_per_1000": 0.481
+  }
+ ],
+ "lowest": [
+  {
+   "neighbourhood": "سجاد",
+   "population": 25174,
+   "green_area_m2": 20865,
+   "green_area_ha": 2.09,
+   "green_m2_per_person": 0.8,
+   "green_sites": 8,
+   "green_sites_per_1000": 0.318
+  },
+  {
+   "neighbourhood": "ابوذر شرقی",
+   "population": 22920,
+   "green_area_m2": 4386,
+   "green_area_ha": 0.44,
+   "green_m2_per_person": 0.2,
+   "green_sites": 4,
+   "green_sites_per_1000": 0.175
+  },
+  {
+   "neighbourhood": "گلچین",
+   "population": 21417,
+   "green_area_m2": 5200,
+   "green_area_ha": 0.52,
+   "green_m2_per_person": 0.2,
+   "green_sites": 2,
+   "green_sites_per_1000": 0.093
+  },
+  {
+   "neighbourhood": "مقدم",
+   "population": 15628,
+   "green_area_m2": 2800,
+   "green_area_ha": 0.28,
+   "green_m2_per_person": 0.2,
+   "green_sites": 2,
+   "green_sites_per_1000": 0.128
+  },
+  {
+   "neighbourhood": "جلیلی",
+   "population": 20061,
+   "green_area_m2": 0,
+   "green_area_ha": 0.0,
+   "green_m2_per_person": 0.0,
+   "green_sites": 0,
+   "green_sites_per_1000": 0.0
+  }
+ ],
+ "note": "OSM green areas include parks, gardens, grass and playgrounds; coverage may be incomplete."
+}

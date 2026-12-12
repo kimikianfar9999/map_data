@@ -1,0 +1,76 @@
+{
+ "main_road_chunks_with_cluster": 324,
+ "corridors": 140,
+ "top": [
+  {
+   "name": "ابوذر",
+   "neighbourhood": "ابوذر شرقی",
+   "length_m": 1899.3,
+   "services": 131,
+   "services_per_100m": 6.9
+  },
+  {
+   "name": "یافت آباد",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 778.6,
+   "services": 77,
+   "services_per_100m": 9.89
+  },
+  {
+   "name": "سجاد جنوبی",
+   "neighbourhood": "سجاد",
+   "length_m": 1548.7,
+   "services": 69,
+   "services_per_100m": 4.46
+  },
+  {
+   "name": "امامزاده حسن",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 1606.8,
+   "services": 69,
+   "services_per_100m": 4.29
+  },
+  {
+   "name": "حمید عسگری",
+   "neighbourhood": "وصفنارد",
+   "length_m": 1276.7,
+   "services": 49,
+   "services_per_100m": 3.84
+  },
+  {
+   "name": "(بی‌نام)",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 350.7,
+   "services": 33,
+   "services_per_100m": 9.41
+  },
+  {
+   "name": "بزرگراه آیت الله سعیدی",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 763.2,
+   "services": 30,
+   "services_per_100m": 3.93
+  },
+  {
+   "name": "مجید پیغمبری",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 728.2,
+   "services": 27,
+   "services_per_100m": 3.71
+  },
+  {
+   "name": "حسین نژاد",
+   "neighbourhood": "باغ خزانه",
+   "length_m": 580.9,
+   "services": 25,
+   "services_per_100m": 4.3
+  },
+  {
+   "name": "مسجد",
+   "neighbourhood": "وصفنارد",
+   "length_m": 447.0,
+   "services": 20,
+   "services_per_100m": 4.47
+  }
+ ]
+}

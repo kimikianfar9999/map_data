@@ -1,0 +1,220 @@
+{
+ "nodes": 2364,
+ "edges": 2393,
+ "top_edges": [
+  {
+   "name": "",
+   "highway": "footway",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 1.6,
+   "betweenness": 0.01356
+  },
+  {
+   "name": "",
+   "highway": "footway",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 10.4,
+   "betweenness": 0.013531
+  },
+  {
+   "name": "",
+   "highway": "footway",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 20.1,
+   "betweenness": 0.013502
+  },
+  {
+   "name": "",
+   "highway": "footway",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 16.7,
+   "betweenness": 0.013472
+  },
+  {
+   "name": "",
+   "highway": "footway",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 23.9,
+   "betweenness": 0.013441
+  },
+  {
+   "name": "",
+   "highway": "footway",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 13.3,
+   "betweenness": 0.01341
+  },
+  {
+   "name": "",
+   "highway": "footway",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 11.6,
+   "betweenness": 0.013377
+  },
+  {
+   "name": "",
+   "highway": "footway",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 46.1,
+   "betweenness": 0.013344
+  },
+  {
+   "name": "",
+   "highway": "footway",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 85.8,
+   "betweenness": 0.013311
+  },
+  {
+   "name": "",
+   "highway": "footway",
+   "neighbourhood": "یافت آباد شمالی",
+   "length_m": 7.7,
+   "betweenness": 0.013276
+  }
+ ],
+ "top_named_edges": [
+  {
+   "name": "پیاده رو امامزاده حسن",
+   "highway": "footway",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 42.5,
+   "betweenness": 0.002348
+  },
+  {
+   "name": "محمدرضا رسولی",
+   "highway": "footway",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 4.4,
+   "betweenness": 0.002256
+  },
+  {
+   "name": "پیاده رو امامزاده حسن",
+   "highway": "footway",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 33.1,
+   "betweenness": 0.002223
+  },
+  {
+   "name": "پیاده رو امامزاده حسن",
+   "highway": "footway",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 10.8,
+   "betweenness": 0.002098
+  },
+  {
+   "name": "شهید اصفهانی",
+   "highway": "footway",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 7.0,
+   "betweenness": 0.002073
+  },
+  {
+   "name": "پیاده رو امامزاده حسن",
+   "highway": "footway",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 79.2,
+   "betweenness": 0.001973
+  },
+  {
+   "name": "پیاده رو امامزاده حسن",
+   "highway": "footway",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 9.1,
+   "betweenness": 0.001591
+  },
+  {
+   "name": "پیاده رو امامزاده حسن",
+   "highway": "footway",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 26.0,
+   "betweenness": 0.001462
+  },
+  {
+   "name": "پیاده رو امامزاده حسن",
+   "highway": "footway",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 2.3,
+   "betweenness": 0.001333
+  },
+  {
+   "name": "پیاده رو امامزاده حسن",
+   "highway": "footway",
+   "neighbourhood": "امام زاده حسن",
+   "length_m": 7.1,
+   "betweenness": 0.001244
+  }
+ ],
+ "by_neighbourhood": {
+  "یافت آباد شمالی": {
+   "edges": 493,
+   "mean": 0.002495,
+   "max": 0.01356
+  },
+  "امام زاده حسن": {
+   "edges": 401,
+   "mean": 0.00095,
+   "max": 0.011003
+  },
+  "آذری": {
+   "edges": 111,
+   "mean": 0.000802,
+   "max": 0.009383
+  },
+  "وصفنارد": {
+   "edges": 567,
+   "mean": 0.000588,
+   "max": 0.005807
+  },
+  "باغ خزانه": {
+   "edges": 235,
+   "mean": 0.000425,
+   "max": 0.003193
+  },
+  "ابوذر غربی": {
+   "edges": 91,
+   "mean": 0.000501,
+   "max": 0.003157
+  },
+  "مقدم": {
+   "edges": 98,
+   "mean": 0.000172,
+   "max": 0.001419
+  },
+  "ابوذر شرقی": {
+   "edges": 54,
+   "mean": 5.4e-05,
+   "max": 0.000245
+  },
+  "بلورسازی": {
+   "edges": 160,
+   "mean": 2.9e-05,
+   "max": 0.000163
+  },
+  "زهتابی": {
+   "edges": 100,
+   "mean": 2.1e-05,
+   "max": 0.000116
+  },
+  "زمزم": {
+   "edges": 56,
+   "mean": 1.1e-05,
+   "max": 4.8e-05
+  },
+  "سجاد": {
+   "edges": 15,
+   "mean": 2e-06,
+   "max": 4e-06
+  },
+  "جلیلی": {
+   "edges": 11,
+   "mean": 2e-06,
+   "max": 4e-06
+  },
+  "گلچین": {
+   "edges": 1,
+   "mean": 1e-06,
+   "max": 1e-06
+  }
+ }
+}

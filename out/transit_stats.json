@@ -1,0 +1,130 @@
+{
+ "source": "OpenStreetMap data/raw_nodes.jsonl (highway=bus_stop, public_transport=platform/stop_position)",
+ "stops": 82,
+ "by_kind": {
+  "bus_stop": 74,
+  "platform": 1,
+  "stop_position": 5,
+  "station": 2
+ },
+ "named_stops": 79,
+ "stops_with_shelter": 17,
+ "district_stops_per_1000": 0.29,
+ "weakest": [
+  {
+   "neighbourhood": "ابوذر شرقی",
+   "population": 22920,
+   "bus_stops": 1,
+   "stops_per_1000": 0.04,
+   "named_stops": 1,
+   "stops_with_shelter": 0,
+   "area_within_300m_pct": 90.6,
+   "area_within_500m_pct": 100.0,
+   "stops_per_km2": 2.4,
+   "service_or_stop_400m_pct": 100.0
+  },
+  {
+   "neighbourhood": "آذری",
+   "population": 20420,
+   "bus_stops": 2,
+   "stops_per_1000": 0.1,
+   "named_stops": 2,
+   "stops_with_shelter": 1,
+   "area_within_300m_pct": 56.4,
+   "area_within_500m_pct": 100.0,
+   "stops_per_km2": 3.7,
+   "service_or_stop_400m_pct": 100.0
+  },
+  {
+   "neighbourhood": "ابوذر غربی",
+   "population": 18554,
+   "bus_stops": 3,
+   "stops_per_1000": 0.16,
+   "named_stops": 3,
+   "stops_with_shelter": 0,
+   "area_within_300m_pct": 99.4,
+   "area_within_500m_pct": 100.0,
+   "stops_per_km2": 6.8,
+   "service_or_stop_400m_pct": 100.0
+  },
+  {
+   "neighbourhood": "باغ خزانه",
+   "population": 22736,
+   "bus_stops": 4,
+   "stops_per_1000": 0.18,
+   "named_stops": 4,
+   "stops_with_shelter": 1,
+   "area_within_300m_pct": 77.1,
+   "area_within_500m_pct": 100.0,
+   "stops_per_km2": 6.5,
+   "service_or_stop_400m_pct": 100.0
+  },
+  {
+   "neighbourhood": "مقدم",
+   "population": 15628,
+   "bus_stops": 3,
+   "stops_per_1000": 0.19,
+   "named_stops": 3,
+   "stops_with_shelter": 0,
+   "area_within_300m_pct": 96.7,
+   "area_within_500m_pct": 100.0,
+   "stops_per_km2": 8.9,
+   "service_or_stop_400m_pct": 100.0
+  }
+ ],
+ "strongest": [
+  {
+   "neighbourhood": "یافت آباد شمالی",
+   "population": 25792,
+   "bus_stops": 14,
+   "stops_per_1000": 0.54,
+   "named_stops": 11,
+   "stops_with_shelter": 6,
+   "area_within_300m_pct": 99.4,
+   "area_within_500m_pct": 100.0,
+   "stops_per_km2": 11.4,
+   "service_or_stop_400m_pct": 100.0
+  },
+  {
+   "neighbourhood": "زمزم",
+   "population": 10860,
+   "bus_stops": 6,
+   "stops_per_1000": 0.55,
+   "named_stops": 6,
+   "stops_with_shelter": 0,
+   "area_within_300m_pct": 77.8,
+   "area_within_500m_pct": 100.0,
+   "stops_per_km2": 10.0,
+   "service_or_stop_400m_pct": 100.0
+  },
+  {
+   "neighbourhood": "امام زاده حسن",
+   "population": 14553,
+   "bus_stops": 10,
+   "stops_per_1000": 0.69,
+   "named_stops": 10,
+   "stops_with_shelter": 1,
+   "area_within_300m_pct": 99.3,
+   "area_within_500m_pct": 100.0,
+   "stops_per_km2": 15.8,
+   "service_or_stop_400m_pct": 100.0
+  }
+ ],
+ "combined_access_400m": {
+  "جلیلی": 100.0,
+  "زهتابی": 100.0,
+  "سجاد": 100.0,
+  "گلچین": 100.0,
+  "مقدم": 100.0,
+  "ابوذر شرقی": 100.0,
+  "آذری": 100.0,
+  "یافت آباد شمالی": 100.0,
+  "امام زاده حسن": 100.0,
+  "باغ خزانه": 100.0,
+  "بلورسازی": 100.0,
+  "ابوذر غربی": 100.0,
+  "وصفنارد": 100.0,
+  "زمزم": 100.0
+ },
+ "note": "مسیرهای اتوبوس در OSM منطقه ثبت نشده‌اند؛ فقط ایستگاه‌ها شمرده شده‌اند."
+}

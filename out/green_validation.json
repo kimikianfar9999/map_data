@@ -1,0 +1,27 @@
+{
+ "osm": {
+  "green_area_m2": 593348,
+  "green_sites": 125,
+  "population": 278354,
+  "green_m2_per_person": 2.13,
+  "green_m2_per_person_official_pop": 1.7
+ },
+ "municipal": {
+  "green_area_m2": 1038928,
+  "parks": 69,
+  "population_1395": 348589,
+  "green_m2_per_person": 2.98,
+  "published_per_capita": 3.3,
+  "source": "Wikipedia (fa) citing region 17 municipality data; Asr Shahvand (2020) for 3.3 m2",
+  "source_urls": [
+   "https://fa.wikipedia.org/wiki/منطقه_۱۷_شهرداری_تهران",
+   "https://asrshahrvand.com/منطقه-۱۷-نواحی-شهرداری-سرای-محلات/25001"
+  ]
+ },
+ "comparison": {
+  "osm_share_of_municipal_area_pct": 57.1,
+  "missing_area_m2": 445580,
+  "osm_undercount": true,
+  "conclusion": "OSM green area covers about 57% of the municipal figure; 2.1 m2/person is a lower bound. The municipal figure gives about 3.0 m2/person with the 1395 census, close to the published 3.3."
+ }
+}

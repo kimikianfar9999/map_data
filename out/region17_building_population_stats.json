@@ -1,0 +1,241 @@
+{
+ "method": "جمعیت محله روی قطعه‌های ساختمان OSM پخش شده است؛ وزن = مساحت × تعداد طبقه (پیش‌فرض ۲)",
+ "buildings": 254,
+ "neighbourhoods": 14,
+ "district_km2": 8.63,
+ "mapped_footprint_km2": 0.218,
+ "footprint_coverage_pct": 2.53,
+ "population_covered": 253180,
+ "population_not_distributed": 25174,
+ "mean_population_per_building": 996.8,
+ "band_counts": {
+  "بیش از ۲۰ نفر": 241,
+  "۱ تا ۵ نفر": 1,
+  "۵ تا ۲۰ نفر": 12
+ },
+ "top_buildings": [
+  {
+   "osm_id": "way/701044149",
+   "name": "مدرسه عزیزی",
+   "neighbourhood": "گلچین",
+   "area_m2": 714.0,
+   "levels": 2.0,
+   "population_estimate": 21417.0
+  },
+  {
+   "osm_id": "way/574682603",
+   "name": "",
+   "neighbourhood": "جلیلی",
+   "area_m2": 69.0,
+   "levels": 2.0,
+   "population_estimate": 20061.0
+  },
+  {
+   "osm_id": "way/609159391",
+   "name": "شهرداری منطقه ۱۷",
+   "neighbourhood": "ابوذر غربی",
+   "area_m2": 2308.0,
+   "levels": 2.0,
+   "population_estimate": 13962.4
+  },
+  {
+   "osm_id": "way/764358383",
+   "name": "مسجد جامع ابوذر",
+   "neighbourhood": "ابوذر شرقی",
+   "area_m2": 974.0,
+   "levels": 2.0,
+   "population_estimate": 12037.8
+  },
+  {
+   "osm_id": "way/1121472867",
+   "name": "گاراژ و تعمیرگاه ماشین های سنگین",
+   "neighbourhood": "زهتابی",
+   "area_m2": 3011.0,
+   "levels": 2.0,
+   "population_estimate": 10249.7
+  },
+  {
+   "osm_id": "way/624265032",
+   "name": "مجتمع امام رضا ع",
+   "neighbourhood": "امام زاده حسن",
+   "area_m2": 6967.0,
+   "levels": 9.0,
+   "population_estimate": 7710.4
+  },
+  {
+   "osm_id": "way/701766603",
+   "name": "ایستگاه ۲۸ آتش نشانی",
+   "neighbourhood": "مقدم",
+   "area_m2": 734.0,
+   "levels": 2.0,
+   "population_estimate": 6680.8
+  },
+  {
+   "osm_id": "way/1556580782",
+   "name": "",
+   "neighbourhood": "مقدم",
+   "area_m2": 649.0,
+   "levels": 2.0,
+   "population_estimate": 5907.1
+  },
+  {
+   "osm_id": "way/493591412",
+   "name": "فروشگاه قدس",
+   "neighbourhood": "بلورسازی",
+   "area_m2": 2402.0,
+   "levels": 2.0,
+   "population_estimate": 5615.9
+  },
+  {
+   "osm_id": "way/1041346589",
+   "name": "",
+   "neighbourhood": "بلورسازی",
+   "area_m2": 1907.0,
+   "levels": 2.0,
+   "population_estimate": 4458.6
+  }
+ ],
+ "neighbourhoods_summary": [
+  {
+   "neighbourhood": "یافت آباد شمالی",
+   "population": 25792,
+   "buildings_mapped": 76,
+   "footprint_m2": 103619,
+   "footprint_coverage_pct": 8.42,
+   "floor_area_m2": 210632,
+   "population_estimate_sum": 25792,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "سجاد",
+   "population": 25174,
+   "buildings_mapped": 0,
+   "footprint_m2": 0,
+   "footprint_coverage_pct": 0.0,
+   "floor_area_m2": 0,
+   "population_estimate_sum": 0,
+   "population_not_distributed": 25174
+  },
+  {
+   "neighbourhood": "ابوذر شرقی",
+   "population": 22920,
+   "buildings_mapped": 7,
+   "footprint_m2": 2330,
+   "footprint_coverage_pct": 0.57,
+   "floor_area_m2": 3709,
+   "population_estimate_sum": 22920,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "باغ خزانه",
+   "population": 22736,
+   "buildings_mapped": 28,
+   "footprint_m2": 7968,
+   "footprint_coverage_pct": 1.29,
+   "floor_area_m2": 15936,
+   "population_estimate_sum": 22736,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "گلچین",
+   "population": 21417,
+   "buildings_mapped": 1,
+   "footprint_m2": 714,
+   "footprint_coverage_pct": 0.14,
+   "floor_area_m2": 1428,
+   "population_estimate_sum": 21417,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "بلورسازی",
+   "population": 21145,
+   "buildings_mapped": 10,
+   "footprint_m2": 9044,
+   "footprint_coverage_pct": 1.03,
+   "floor_area_m2": 18088,
+   "population_estimate_sum": 21145,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "آذری",
+   "population": 20420,
+   "buildings_mapped": 58,
+   "footprint_m2": 33169,
+   "footprint_coverage_pct": 6.16,
+   "floor_area_m2": 66075,
+   "population_estimate_sum": 20420,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "جلیلی",
+   "population": 20061,
+   "buildings_mapped": 1,
+   "footprint_m2": 69,
+   "footprint_coverage_pct": 0.02,
+   "floor_area_m2": 138,
+   "population_estimate_sum": 20061,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "وصفنارد",
+   "population": 19735,
+   "buildings_mapped": 9,
+   "footprint_m2": 8755,
+   "footprint_coverage_pct": 1.35,
+   "floor_area_m2": 17510,
+   "population_estimate_sum": 19735,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "زهتابی",
+   "population": 19359,
+   "buildings_mapped": 10,
+   "footprint_m2": 6392,
+   "footprint_coverage_pct": 0.77,
+   "floor_area_m2": 11374,
+   "population_estimate_sum": 19359,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "ابوذر غربی",
+   "population": 18554,
+   "buildings_mapped": 4,
+   "footprint_m2": 3067,
+   "footprint_coverage_pct": 0.7,
+   "floor_area_m2": 6134,
+   "population_estimate_sum": 18554,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "مقدم",
+   "population": 15628,
+   "buildings_mapped": 3,
+   "footprint_m2": 1717,
+   "footprint_coverage_pct": 0.51,
+   "floor_area_m2": 3434,
+   "population_estimate_sum": 15628,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "امام زاده حسن",
+   "population": 14553,
+   "buildings_mapped": 30,
+   "footprint_m2": 34782,
+   "footprint_coverage_pct": 5.51,
+   "floor_area_m2": 118349,
+   "population_estimate_sum": 14553,
+   "population_not_distributed": 0
+  },
+  {
+   "neighbourhood": "زمزم",
+   "population": 10860,
+   "buildings_mapped": 17,
+   "footprint_m2": 6862,
+   "footprint_coverage_pct": 1.14,
+   "floor_area_m2": 13724,
+   "population_estimate_sum": 10860,
+   "population_not_distributed": 0
+  }
+ ],
+ "limits": "پوشش قطعه‌های ساختمان در OSM کم است؛ برآورد فقط برای ساختمان‌های نقشه‌شده معتبر است."
+}

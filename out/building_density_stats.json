@@ -1,0 +1,130 @@
+{
+ "buildings_total": 754,
+ "buildings_assigned": 254,
+ "buildings_outside_neighbourhoods": 486,
+ "note": "OSM building footprints are incomplete; coverage is a lower bound.",
+ "highest_coverage": [
+  {
+   "neighbourhood": "یافت آباد شمالی",
+   "area_km2": 1.23,
+   "population": 25792,
+   "building_count": 76,
+   "footprint_m2": 104313,
+   "coverage_pct": 8.5,
+   "avg_footprint_m2": 1373,
+   "footprint_m2_per_person": 4.0,
+   "estimated_floor_area_m2": 124224,
+   "levels_known_count": 7
+  },
+  {
+   "neighbourhood": "آذری",
+   "area_km2": 0.54,
+   "population": 20420,
+   "building_count": 58,
+   "footprint_m2": 33386,
+   "coverage_pct": 6.2,
+   "avg_footprint_m2": 576,
+   "footprint_m2_per_person": 1.6,
+   "estimated_floor_area_m2": 33386,
+   "levels_known_count": 2
+  },
+  {
+   "neighbourhood": "امام زاده حسن",
+   "area_km2": 0.63,
+   "population": 14553,
+   "building_count": 30,
+   "footprint_m2": 35014,
+   "coverage_pct": 5.5,
+   "avg_footprint_m2": 1167,
+   "footprint_m2_per_person": 2.4,
+   "estimated_floor_area_m2": 91387,
+   "levels_known_count": 4
+  },
+  {
+   "neighbourhood": "وصفنارد",
+   "area_km2": 0.65,
+   "population": 19735,
+   "building_count": 9,
+   "footprint_m2": 8816,
+   "coverage_pct": 1.4,
+   "avg_footprint_m2": 980,
+   "footprint_m2_per_person": 0.4,
+   "estimated_floor_area_m2": 8816,
+   "levels_known_count": 0
+  },
+  {
+   "neighbourhood": "باغ خزانه",
+   "area_km2": 0.62,
+   "population": 22736,
+   "building_count": 28,
+   "footprint_m2": 8031,
+   "coverage_pct": 1.3,
+   "avg_footprint_m2": 287,
+   "footprint_m2_per_person": 0.4,
+   "estimated_floor_area_m2": 8031,
+   "levels_known_count": 0
+  }
+ ],
+ "lowest_coverage": [
+  {
+   "neighbourhood": "ابوذر شرقی",
+   "area_km2": 0.41,
+   "population": 22920,
+   "building_count": 7,
+   "footprint_m2": 2345,
+   "coverage_pct": 0.6,
+   "avg_footprint_m2": 335,
+   "footprint_m2_per_person": 0.1,
+   "estimated_floor_area_m2": 2345,
+   "levels_known_count": 3
+  },
+  {
+   "neighbourhood": "مقدم",
+   "area_km2": 0.34,
+   "population": 15628,
+   "building_count": 3,
+   "footprint_m2": 1728,
+   "coverage_pct": 0.5,
+   "avg_footprint_m2": 576,
+   "footprint_m2_per_person": 0.1,
+   "estimated_floor_area_m2": 1728,
+   "levels_known_count": 0
+  },
+  {
+   "neighbourhood": "گلچین",
+   "area_km2": 0.51,
+   "population": 21417,
+   "building_count": 1,
+   "footprint_m2": 719,
+   "coverage_pct": 0.1,
+   "avg_footprint_m2": 719,
+   "footprint_m2_per_person": 0.0,
+   "estimated_floor_area_m2": 719,
+   "levels_known_count": 0
+  },
+  {
+   "neighbourhood": "جلیلی",
+   "area_km2": 0.37,
+   "population": 20061,
+   "building_count": 1,
+   "footprint_m2": 70,
+   "coverage_pct": 0.0,
+   "avg_footprint_m2": 70,
+   "footprint_m2_per_person": 0.0,
+   "estimated_floor_area_m2": 70,
+   "levels_known_count": 0
+  },
+  {
+   "neighbourhood": "سجاد",
+   "area_km2": 0.58,
+   "population": 25174,
+   "building_count": 0,
+   "footprint_m2": 0,
+   "coverage_pct": 0.0,
+   "avg_footprint_m2": 0,
+   "footprint_m2_per_person": 0.0,
+   "estimated_floor_area_m2": 0,
+   "levels_known_count": 0
+  }
+ ]
+}

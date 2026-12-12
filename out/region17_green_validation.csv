@@ -1,0 +1,6 @@
+﻿metric,osm,municipal,note
+green_area_m2,593348,1038928,"OSM includes parks, gardens, grass and playgrounds; municipal figure is 69 parks."
+green_sites,125,69,"OSM counts more, smaller fragments; municipal count is parks."
+population,278354,348589,OSM analysis uses 14-neighbourhood population; municipal uses 1395 census.
+green_m2_per_person,2.13,2.98,OSM per capita uses 14-neighbourhood population; municipal uses census population.
+green_m2_per_person_same_pop,1.7,2.98,Both use the 1395 census population for a like-for-like comparison.

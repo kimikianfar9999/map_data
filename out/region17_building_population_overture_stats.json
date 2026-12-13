@@ -1,0 +1,23 @@
+{
+ "method": "جمعیت محله روی قطعه‌های Overture Maps پخش شد. قطعه‌های با کلاس تجاری یا خدماتی Overture کنار گذاشته شدند؛ برای قطعه‌های بدون کلاس، اگر با قطعهٔ غیرمسکونی OSM تطابق داشتند کنار گذاشته شدند. قطعه‌های بدون برچسب طبقه با میانگین ۴٫۰۸ طبقه شمرده شدند. ظرفیت هر قطعه = زیربنا ÷ ۳۰ و جمعیت به نسبت ظرفیت پخش شد.",
+ "source": "Overture Maps release 2026-11-18.0 (theme=buildings)",
+ "assumed_default_floors": 4.08,
+ "buildings": 8053,
+ "buildings_skipped_nonresidential": 91,
+ "neighbourhoods_at_capacity": 9,
+ "max_population_estimate": 400,
+ "neighbourhoods": 14,
+ "district_km2": 8.63,
+ "mapped_footprint_km2": 1.904,
+ "footprint_coverage_pct": 22.06,
+ "population_covered": 234422,
+ "population_not_distributed": 43932,
+ "mean_population_per_building": 29.1,
+ "band_counts": {
+  "بیش از ۲۰ نفر": 3431,
+  "۰ نفر": 2,
+  "۱ تا ۵ نفر": 1470,
+  "۵ تا ۲۰ نفر": 3150
+ },
+ "limits": "کلاس کاربری در Overture فقط برای ۵۷ قطعهٔ از ۸٬۱۴۴ قطعه ثبت شده است؛ بقیه با فرض مسکونی شمرده شدند."
+}

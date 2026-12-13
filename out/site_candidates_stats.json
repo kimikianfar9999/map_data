@@ -1,0 +1,70 @@
+{
+ "method": "جمعیت هر محله روی شبکهٔ ۵۰ متری پخش شد. خانه‌ای که بیش از ۴۰۰ متر از نزدیک‌ترین خدمت فاصله دارد، «بی‌پوشش» است. هر نقطهٔ نامزد (شبکهٔ ۱۰۰ متری) با جمعیت بی‌پوششی که در ۴۰۰ متر آن می‌افتد امتیاز گرفت. نقطه‌های انتخابی حداقل ۳۰۰ متر از هم فاصله دارند.",
+ "radius_m": 400.0,
+ "demand_cells": 3275,
+ "candidates_tested": 585,
+ "top_sites_per_type": 10,
+ "by_type": {
+  "school": {
+   "existing_services": 72,
+   "best_site": {
+    "service": "مدرسه",
+    "category": "school",
+    "lon": 51.379247,
+    "lat": 35.666502,
+    "neighbourhood": "بلورسازی",
+    "uncovered_population_served": 8631,
+    "share_of_uncovered_pct": 23.8,
+    "existing_services": 72,
+    "near_street": "بله",
+    "near_public_facility": "خیر"
+   }
+  },
+  "bakery": {
+   "existing_services": 36,
+   "best_site": {
+    "service": "نانوایی",
+    "category": "bakery",
+    "lon": 51.377035,
+    "lat": 35.66198,
+    "neighbourhood": "بلورسازی",
+    "uncovered_population_served": 14421,
+    "share_of_uncovered_pct": 18.2,
+    "existing_services": 36,
+    "near_street": "بله",
+    "near_public_facility": "خیر"
+   }
+  },
+  "pharmacy": {
+   "existing_services": 26,
+   "best_site": {
+    "service": "داروخانه",
+    "category": "pharmacy",
+    "lon": 51.34829,
+    "lat": 35.664693,
+    "neighbourhood": "یافت آباد شمالی",
+    "uncovered_population_served": 13066,
+    "share_of_uncovered_pct": 16.3,
+    "existing_services": 26,
+    "near_street": "بله",
+    "near_public_facility": "خیر"
+   }
+  },
+  "park": {
+   "existing_services": 81,
+   "best_site": {
+    "service": "پارک",
+    "category": "park",
+    "lon": 51.370402,
+    "lat": 35.654745,
+    "neighbourhood": "گلچین",
+    "uncovered_population_served": 11594,
+    "share_of_uncovered_pct": 64.6,
+    "existing_services": 81,
+    "near_street": "بله",
+    "near_public_facility": "خیر"
+   }
+  }
+ },
+ "limits": "فاصله خط مستقیم است، نه مسیر پیاده. نقطه‌های نامزد فقط جای پیشنهادی‌اند و مالکیت زمین بررسی نشده است."
+}

@@ -1,0 +1,98 @@
+{
+ "method": "برای هر قطعهٔ Overture، فاصلهٔ خط مستقیم تا نزدیک‌ترین خدمت موجود (مدرسه، داروخانه، پارک، نانوایی) محاسبه شد. جمعیت قطعه اگر این فاصله تا ۴۰۰ متر بود، «پوشش‌یافته» شمرده شد.",
+ "radius_m": 400.0,
+ "buildings": 8053,
+ "population_estimate": 234421,
+ "population_within_400m": {
+  "school": 203708,
+  "pharmacy": 171858,
+  "park": 220246,
+  "bakery": 164569,
+  "any_key_service": 234282
+ },
+ "share_pct": {
+  "school": 86.9,
+  "pharmacy": 73.3,
+  "park": 94.0,
+  "bakery": 70.2,
+  "any_key_service": 99.9
+ },
+ "worst_neighbourhoods_by_any_access": [
+  {
+   "neighbourhood": "زمزم",
+   "buildings": 358,
+   "population_estimate": 10646,
+   "population_within_400m_school": 6940,
+   "population_within_400m_pharmacy": 6000,
+   "population_within_400m_park": 10575,
+   "population_within_400m_bakery": 8590,
+   "population_within_400m_any_key_service": 10575,
+   "share_school_pct": 65.2,
+   "share_pharmacy_pct": 56.4,
+   "share_park_pct": 99.3,
+   "share_bakery_pct": 80.7,
+   "share_any_key_service_pct": 99.3
+  },
+  {
+   "neighbourhood": "گلچین",
+   "buildings": 617,
+   "population_estimate": 17666,
+   "population_within_400m_school": 17598,
+   "population_within_400m_pharmacy": 15224,
+   "population_within_400m_park": 13201,
+   "population_within_400m_bakery": 13359,
+   "population_within_400m_any_key_service": 17598,
+   "share_school_pct": 99.6,
+   "share_pharmacy_pct": 86.2,
+   "share_park_pct": 74.7,
+   "share_bakery_pct": 75.6,
+   "share_any_key_service_pct": 99.6
+  },
+  {
+   "neighbourhood": "یافت آباد شمالی",
+   "buildings": 836,
+   "population_estimate": 25793,
+   "population_within_400m_school": 25793,
+   "population_within_400m_pharmacy": 17180,
+   "population_within_400m_park": 25793,
+   "population_within_400m_bakery": 16162,
+   "population_within_400m_any_key_service": 25793,
+   "share_school_pct": 100.0,
+   "share_pharmacy_pct": 66.6,
+   "share_park_pct": 100.0,
+   "share_bakery_pct": 62.7,
+   "share_any_key_service_pct": 100.0
+  },
+  {
+   "neighbourhood": "سجاد",
+   "buildings": 620,
+   "population_estimate": 25173,
+   "population_within_400m_school": 25173,
+   "population_within_400m_pharmacy": 22728,
+   "population_within_400m_park": 25173,
+   "population_within_400m_bakery": 23826,
+   "population_within_400m_any_key_service": 25173,
+   "share_school_pct": 100.0,
+   "share_pharmacy_pct": 90.3,
+   "share_park_pct": 100.0,
+   "share_bakery_pct": 94.6,
+   "share_any_key_service_pct": 100.0
+  },
+  {
+   "neighbourhood": "بلورسازی",
+   "buildings": 760,
+   "population_estimate": 21144,
+   "population_within_400m_school": 8591,
+   "population_within_400m_pharmacy": 13926,
+   "population_within_400m_park": 21144,
+   "population_within_400m_bakery": 0,
+   "population_within_400m_any_key_service": 21144,
+   "share_school_pct": 40.6,
+   "share_pharmacy_pct": 65.9,
+   "share_park_pct": 100.0,
+   "share_bakery_pct": 0.0,
+   "share_any_key_service_pct": 100.0
+  }
+ ],
+ "limits": "فاصله خط مستقیم است، نه مسیر پیاده."
+}

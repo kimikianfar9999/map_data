@@ -274,6 +274,23 @@ for f in gr_areas_json["features"]:
     f["properties"]["gr_sites"] = r.get("green_sites", "")
     f["properties"]["gr_sites_per_1000"] = num(r, "green_sites_per_1000")
 gr_areas_fc = gr_areas_json
+
+pq_stats = json.load(open("out/passage_quality_stats.json"))
+pq_rows = list(csv.DictReader(open("out/region17_passage_quality.csv", encoding="utf-8-sig")))
+pq_by = {r["neighbourhood"]: r for r in pq_rows}
+pq_areas_json = json.loads(json.dumps(areas_json))
+for f in pq_areas_json["features"]:
+    r = pq_by.get(f["properties"]["name"], {})
+    f["properties"]["pq_quality"] = num(r, "quality_index")
+    f["properties"]["pq_asphalt_pct"] = num(r, "asphalt_pct")
+    f["properties"]["pq_lit_pct"] = num(r, "lit_pct")
+    f["properties"]["pq_sidewalk_pct"] = num(r, "sidewalk_pct")
+    f["properties"]["pq_width_pct"] = num(r, "width_pct")
+    f["properties"]["pq_tagged_pct"] = num(r, "tagged_surface_pct")
+    f["properties"]["pq_named_pct"] = num(r, "named_pct")
+    f["properties"]["pq_street_km"] = num(r, "street_km")
+    f["properties"]["pq_segments"] = r.get("segments", "")
+pq_areas_fc = pq_areas_json
 bpop_fc = json.load(open("out/region17_building_population.geojson"))
 bpop_stats = json.load(open("out/region17_building_population_stats.json"))
 
@@ -334,13 +351,14 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <label><input type="checkbox" id="cb-nq" checked><span class="sq" style="background:#238443"></span>سهم بن‌بست از طول معبر (محله)</label>
 <label><input type="checkbox" id="cb-sat"><span class="sq" style="background:#6d4c41"></span>تصویر ماهواره‌ای</label>
 <label><input type="checkbox" id="cb-green" checked><span class="sq" style="background:#31a354"></span>فضای سبز به ازای جمعیت (محله)</label>
+<label><input type="checkbox" id="cb-pq" checked><span class="sq" style="background:#d95f0e"></span>کیفیت معابر (محله)</label>
 <label><input type="checkbox" id="cb-bpop" checked><span class="sq" style="background:#f16913"></span>جمعیت برآوردی ساختمان‌ها</label>
 </div>
 <div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__, PCAREA=__PERCAP__, ISO=__ISO__, TRANSIT=__TRANSIT__, EQAREA=__EQAREA__, NQAREA=__NQAREA__, GREENAREA=__GREENAREA__, BPOP=__BPOP__, BPOPSTAT=__BPOPSTAT__;
+var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__, PCAREA=__PERCAP__, ISO=__ISO__, TRANSIT=__TRANSIT__, EQAREA=__EQAREA__, NQAREA=__NQAREA__, GREENAREA=__GREENAREA__, PQAREA=__PQAREA__, BPOP=__BPOP__, BPOPSTAT=__BPOPSTAT__;
 var map=L.map('map').setView([35.6566,51.3625],14);
 var baseStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'نقشهٔ پایه: &copy; Esri، HERE، OpenStreetMap'}).addTo(map);
 var baseSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'تصویر: &copy; Esri، Maxar، Earthstar Geographics'});
@@ -360,12 +378,12 @@ L.geoJSON(AR,{style:{color:'#2c3e50',weight:1.2,fillOpacity:0},onEachFeature:fun
 var HEAT=__HEAT__, HB=__HB__, HC=__HC__, CELLM=__CELLM__;
 map.createPane('heatPane'); map.getPane('heatPane').style.zIndex=350;
 function heatColor(n){for(var i=0;i<HB.length;i++){if(n<=HB[i])return HC[i];}return HC[HC.length-1];}
-var LAY={heat:true,bld:true,walk:true,addr:true,gap:true,gapnb:true,pc:true,transit:true,eq:true,nq:true,iso:true,green:true,bpop:true};
+var LAY={heat:true,bld:true,walk:true,addr:true,gap:true,gapnb:true,pc:true,transit:true,eq:true,nq:true,iso:true,green:true,pq:true,bpop:true};
 var heatG=L.layerGroup().addTo(map), bldG=L.layerGroup().addTo(map), walkG=L.layerGroup().addTo(map),
     addrG=L.layerGroup().addTo(map), gapG=L.layerGroup().addTo(map), gapAreaG=L.layerGroup().addTo(map), pcAreaG=L.layerGroup().addTo(map),
     transitG=L.layerGroup().addTo(map), eqAreaG=L.layerGroup().addTo(map), nqAreaG=L.layerGroup().addTo(map),
-    greenAreaG=L.layerGroup().addTo(map), bpopG=L.layerGroup().addTo(map);
-var heatAll=[], bldAll=[], walkAll=[], addrAll=[], gapAll=[], gapAreaAll=[], pcAreaAll=[], transitAll=[], eqAreaAll=[], nqAreaAll=[], greenAreaAll=[], bpopAll=[];
+    greenAreaG=L.layerGroup().addTo(map), pqAreaG=L.layerGroup().addTo(map), bpopG=L.layerGroup().addTo(map);
+var heatAll=[], bldAll=[], walkAll=[], addrAll=[], gapAll=[], gapAreaAll=[], pcAreaAll=[], transitAll=[], eqAreaAll=[], nqAreaAll=[], greenAreaAll=[], pqAreaAll=[], bpopAll=[];
 /* ---- pedestrian isochrones (5/10/15 min), one service at a time ---- */
 var isoG=L.layerGroup().addTo(map), isoService='همه خدمات', isoMin=10;
 function drawIso(){
@@ -439,12 +457,24 @@ L.geoJSON(GREENAREA,{style:function(f){return {color:'#00441b',weight:1.5,fillCo
   l.bindTooltip(p.name+' — '+p.gr_m2_per_person+' مترمربع فضای سبز برای هر نفر',{sticky:true});
   l._nb=p.name||''; greenAreaAll.push(l);
 }});
+/* ---- passage quality index by neighbourhood ---- */
+function pqColor(n){var bins=[4,8,12,16,20,24],cols=["#ffffd4","#fed98e","#fe9929","#ec7014","#cc4c02","#993404","#662506"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+L.geoJSON(PQAREA,{style:function(f){return {color:'#662506',weight:1.5,fillColor:pqColor(f.properties.pq_quality||0),fillOpacity:.6};},onEachFeature:function(f,l){
+  var p=f.properties;
+  l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>شاخص کیفیت معابر: '+p.pq_quality+' از ۱۰۰'+
+    '<br>آسفالت: '+p.pq_asphalt_pct+'٪<br>روشنایی: '+p.pq_lit_pct+'٪<br>پیاده‌رو: '+p.pq_sidewalk_pct+'٪'+
+    '<br>عرض ثبت‌شده: '+p.pq_width_pct+'٪<br>روسازی ثبت‌شده: '+p.pq_tagged_pct+'٪'+
+    '<br>نام‌گذاری: '+p.pq_named_pct+'٪<br>طول معبر: '+p.pq_street_km+' کیلومتر<br>قطعه: '+p.pq_segments+'</div>');
+  l.bindTooltip(p.name+' — کیفیت معابر '+p.pq_quality,{sticky:true});
+  l._nb=p.name||''; pqAreaAll.push(l);
+}});
 /* ---- estimated building population ---- */
 function bpopColor(n){var bins=[5,15,40,100,250],cols=["#ffffb2","#fed976","#feb24c","#fd8d3c","#f16913","#a63603"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
 L.geoJSON(BPOP,{style:function(f){return {color:'#7f2704',weight:1,fillColor:bpopColor(f.properties.population_estimate||0),fillOpacity:.8};},onEachFeature:function(f,l){
   var p=f.properties;
   l.bindPopup('<div class="pop"><b>'+(p.name||'ساختمان')+'</b><br>جمعیت برآوردی: '+Math.round(p.population_estimate)+' نفر'+
     '<br>دسته: '+p.band+'<br>کاربری: '+p.residential_type+' (برچسب: '+p.building_tag+')'+
+    (p.use_tags?'<br>برچسب مکمل: '+p.use_tags:'')+
     '<br>مساحت قطعه: '+p.area_m2+' مترمربع'+(p.levels?'<br>طبقات: '+p.levels:'')+
     '<br>سطح زیربنا: '+p.floor_area+' مترمربع'+(p.cap_applied==='بله'?'<br><b>سقف ظرفیت اعمال شد</b>':'')+
     (p.neighbourhood?'<br>محله: '+p.neighbourhood:'')+'<br>'+p.osm_id+'</div>');
@@ -515,13 +545,13 @@ function draw(){
   cluster.clearLayers();
   for(var i in markers){ var m=markers[i];
     if(active[m._g] && (!nbActive || m._nb===nbActive)) cluster.addLayer(m); }
-  [[heatG,heatAll,'heat'],[bldG,bldAll,'bld'],[walkG,walkAll,'walk'],[addrG,addrAll,'addr'],[gapG,gapAll,'gap'],[gapAreaG,gapAreaAll,'gapnb'],[pcAreaG,pcAreaAll,'pc'],[transitG,transitAll,'transit'],[eqAreaG,eqAreaAll,'eq'],[nqAreaG,nqAreaAll,'nq'],[greenAreaG,greenAreaAll,'green'],[bpopG,bpopAll,'bpop']].forEach(function(t){
+  [[heatG,heatAll,'heat'],[bldG,bldAll,'bld'],[walkG,walkAll,'walk'],[addrG,addrAll,'addr'],[gapG,gapAll,'gap'],[gapAreaG,gapAreaAll,'gapnb'],[pcAreaG,pcAreaAll,'pc'],[transitG,transitAll,'transit'],[eqAreaG,eqAreaAll,'eq'],[nqAreaG,nqAreaAll,'nq'],[greenAreaG,greenAreaAll,'green'],[pqAreaG,pqAreaAll,'pq'],[bpopG,bpopAll,'bpop']].forEach(function(t){
     t[0].clearLayers();
     if(!LAY[t[2]]) return;
     t[1].forEach(function(l){ if(!nbActive || l._nb===nbActive) t[0].addLayer(l); });
   });
 }
-['heat','bld','walk','addr','gap','gapnb','pc','transit','eq','nq','iso','green','bpop'].forEach(function(k){
+['heat','bld','walk','addr','gap','gapnb','pc','transit','eq','nq','iso','green','pq','bpop'].forEach(function(k){
   var cb=document.getElementById('cb-'+k);
   cb.onchange=function(e){ LAY[k]=e.target.checked;
     if(k==='iso'){ if(e.target.checked){map.addLayer(isoG);}else{map.removeLayer(isoG);} return; }
@@ -554,6 +584,7 @@ map_html = (map_html.replace("__DATA__", json.dumps(pts, ensure_ascii=False))
             .replace("__EQAREA__", json.dumps(eq_areas_fc, ensure_ascii=False))
             .replace("__NQAREA__", json.dumps(nq_areas_fc, ensure_ascii=False))
             .replace("__GREENAREA__", json.dumps(gr_areas_fc, ensure_ascii=False))
+            .replace("__PQAREA__", json.dumps(pq_areas_fc, ensure_ascii=False))
             .replace("__BPOP__", json.dumps(bpop_fc, ensure_ascii=False))
             .replace("__BPOPSTAT__", json.dumps({"buildings": bpop_stats.get("buildings"),
                                                    "mean": bpop_stats.get("mean_population_per_building")}, ensure_ascii=False))
@@ -604,6 +635,19 @@ smax = stats["top_streets"][0][1] if stats["top_streets"] else 1
 srows = "".join(f"<tr><td>{i}</td><td>{html.escape(n)}</td><td>{round(l/1000, 2)}</td>"
                 f"<td style='width:32%'>{bar_css(l, smax)}</td></tr>"
                 for i, (n, l) in enumerate(stats["top_streets"], 1))
+
+pqd = pq_stats["district"]
+pqdr = pq_stats["by_class"]["drivable"]
+pqpe = pq_stats["by_class"]["pedestrian"]
+pqrows = "".join(
+    f"<tr><td>{html.escape(r['neighbourhood'])}</td><td>{r['street_km']}</td>"
+    f"<td>{r['asphalt_pct']}</td><td>{r['tagged_surface_pct']}</td><td>{r['lit_pct']}</td>"
+    f"<td>{r['sidewalk_pct']}</td><td>{r['width_pct']}</td><td>{r['named_pct']}</td>"
+    f"<td><b>{r['quality_index']}</b></td>"
+    f"<td style='width:20%'>{bar_css(r['quality_index'], 30)}</td></tr>"
+    for r in pq_stats["neighbourhoods"])
+pq_best = max(pq_stats["neighbourhoods"], key=lambda r: r["quality_index"])
+pq_worst = min(pq_stats["neighbourhoods"], key=lambda r: r["quality_index"])
 
 report = f"""<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <title>گزارش داده‌های منطقه ۱۷ تهران</title>
@@ -679,7 +723,28 @@ tr:nth-child(even){{background:#f7f9fc}}
 فاصله خط مستقیم است، نه فاصلهٔ شبکهٔ معابر. در شعاع ۸۰۰ متری (۱۰ دقیقه) سهم همه خدمات در همه محله‌ها نزدیک ۱۰۰٪ است.</p>
 <table><tr><th>محله / ناحیه</th><th>سطح</th><th>مدرسه</th><th>سهم ۴۰۰م (٪)</th><th>داروخانه</th><th>سهم ۴۰۰م (٪)</th><th>پارک</th><th>سهم ۴۰۰م (٪)</th><th>نانوایی</th><th>سهم ۴۰۰م (٪)</th></tr>{access_rows}</table>
 <p><b>نتیجه:</b> ضعیف‌ترین محله در دسترسی ۵ دقیقه‌ای بلورسازی است؛ نانوایی در ۴۰۰ متری ندارد و فقط ۳۱٫۷٪ مساحت آن به مدرسه نزدیک است.</p>
-<h2>۹. کیفیت داده</h2>
+<h2>۹. کیفیت معابر</h2>
+<p>هر قطعهٔ معبر از برچسب‌های خود در OSM نمره گرفت. شاخص کیفیت از ۰ تا ۱۰۰ از چهار جزء ساخته شده است:
+آسفالت ۴۵٪، روشنایی ۲۵٪، پیاده‌رو ۱۵٪ و عرض ثبت‌شده ۱۵٪. هر جزء سهم طول معبر است، نه تعداد قطعه.</p>
+<div class="kpi">
+<div><b>{pqd['quality_index']}</b>شاخص کیفیت منطقه (از ۱۰۰)</div>
+<div><b>{pqd['tagged_surface_pct']}٪</b>معبر با روسازی ثبت‌شده</div>
+<div><b>{pqd['surface_pct']['asphalt']}٪</b>آسفالت</div>
+<div><b>{pqd['lit_pct']}٪</b>روشنایی ثبت‌شده</div>
+<div><b>{pqd['sidewalk_pct']}٪</b>پیاده‌رو ثبت‌شده</div>
+<div><b>{pqd['width_pct']}٪</b>عرض ثبت‌شده</div>
+</div>
+<table><tr><th>محله</th><th>طول معبر (کیلومتر)</th><th>آسفالت (٪)</th><th>روسازی ثبت‌شده (٪)</th>
+<th>روشنایی (٪)</th><th>پیاده‌رو (٪)</th><th>عرض (٪)</th><th>نام‌گذاری (٪)</th><th>شاخص</th><th></th></tr>{pqrows}</table>
+<p><b>تفکیک:</b> سواره‌رو {pqdr['street_km']} کیلومتر با شاخص {pqdr['quality_index']} و
+پیاده‌رو {pqpe['street_km']} کیلومتر با شاخص {pqpe['quality_index']}.</p>
+<p><b>نتیجه:</b> بهترین محله {html.escape(pq_best['neighbourhood'])} با شاخص {pq_best['quality_index']} و
+ضعیف‌ترین محله {html.escape(pq_worst['neighbourhood'])} با شاخص {pq_worst['quality_index']} است.</p>
+<p class="note">شاخص پایین همیشه به معنی معبر بد نیست. در {round(100 - pqd['tagged_surface_pct'])}٪ از طول معبر برچسب روسازی،
+در {pqd['lit_unknown_pct']}٪ برچسب روشنایی و در همهٔ طول برچسب 
+<code>smoothness</code> غایب است. برچسب غایب «ناشناخته» شمرده شده، نه «ضعیف»؛ ولی در شاخص سهمی نمی‌گیرد.
+برای قضاوت نهایی باید این برچسب‌ها با پیمایش میدانی پر شوند. لایهٔ رنگی «کیفیت معابر» در نقشه همین شاخص را برای هر محله نشان می‌دهد.</p>
+<h2>۱۰. کیفیت داده</h2>
 <table>
 <tr><th>شاخص</th><th>تعداد رکورد</th></tr>
 <tr><td>دارای شماره تلفن</td><td>{stats['with_phone']:,}</td></tr>
@@ -689,14 +754,14 @@ tr:nth-child(even){{background:#f7f9fc}}
 <tr><td>بدون نام</td><td>{stats['total'] - stats['named']:,}</td></tr>
 <tr><td>معبر بی‌نام</td><td>{stats['unnamed_streets']:,}</td></tr>
 </table>
-<h2>۱۰. محدودیت‌ها</h2>
+<h2>۱۱. محدودیت‌ها</h2>
 <div class="note">
 <p><b>این داده از گوگل مپ نیست.</b> استخراج انبوه از Google Maps با شرایط استفاده گوگل و قوانین آن مغایر است و فقط با
 Places API و هزینه پرداختی انجام می‌شود. داده بالا از OpenStreetMap است که آزاد و قابل استفاده است.</p>
 <p>پوشش OpenStreetMap در تهران کامل نیست. برای نمونه فقط {stats['with_phone']:,} رکورد از {stats['total']:,} رکورد شماره تلفن دارد.
 برای داده کامل تجاری، استفاده از Google Places API یا کسب‌وکارهای ایرانی لازم است.</p>
 </div>
-<h2>۱۱. فایل‌های خروجی</h2>
+<h2>۱۲. فایل‌های خروجی</h2>
 <table>
 <tr><th>فایل</th><th>محتوا</th></tr>
 <tr><td>region17_pois.xlsx</td><td>کاربرگ اکسل با شیت جداگانه برای هر گروه</td></tr>
@@ -709,6 +774,7 @@ Places API و هزینه پرداختی انجام می‌شود. داده با�
 <tr><td>region17_buildings.csv</td><td>ساختمان‌ها با مساحت و آدرس</td></tr>
 <tr><td>region17_addresses.csv</td><td>نقاط آدرس</td></tr>
 <tr><td>region17_access.csv</td><td>دسترسی هر محله به چهار خدمت</td></tr>
+<tr><td>region17_passage_quality.csv</td><td>کیفیت معابر هر محله</td></tr>
 </table>
 </body></html>"""
 open("out/region17_report.html", "w", encoding="utf-8").write(report)

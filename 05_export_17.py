@@ -291,6 +291,79 @@ for f in pq_areas_json["features"]:
     f["properties"]["pq_street_km"] = num(r, "street_km")
     f["properties"]["pq_segments"] = r.get("segments", "")
 pq_areas_fc = pq_areas_json
+
+ci_stats = json.load(open("out/culture_identity_stats.json"))
+ci_rows = list(csv.DictReader(open("out/region17_culture_identity.csv", encoding="utf-8-sig")))
+ci_by = {r["neighbourhood"]: r for r in ci_rows}
+ci_areas_json = json.loads(json.dumps(areas_json))
+for f in ci_areas_json["features"]:
+    r = ci_by.get(f["properties"]["name"], {})
+    f["properties"]["ci_culture_places"] = r.get("culture", "")
+    f["properties"]["ci_culture_per_10k"] = num(r, "culture_per_10k")
+    f["properties"]["ci_access_500m"] = num(r, "access_500m_pct")
+    f["properties"]["ci_median_distance_m"] = num(r, "median_distance_m")
+    f["properties"]["ci_culture_variety"] = num(r, "culture_variety")
+    f["properties"]["ci_third"] = r.get("third", "")
+    f["properties"]["ci_culture_raw"] = num(r, "culture_raw")
+    f["properties"]["ci_culture"] = num(r, "culture_adj")
+    f["properties"]["ci_culture_rank"] = r.get("culture_rank", "")
+    f["properties"]["ci_heritage"] = r.get("heritage", "")
+    f["properties"]["ci_heritage_per_km2"] = num(r, "heritage_per_km2")
+    f["properties"]["ci_anchors"] = r.get("anchors", "")
+    f["properties"]["ci_anchors_per_10k"] = num(r, "anchors_per_10k")
+    f["properties"]["ci_named_street_pct"] = num(r, "named_street_pct")
+    f["properties"]["ci_named_poi_pct"] = num(r, "named_poi_pct")
+    f["properties"]["ci_identity_raw"] = num(r, "identity_raw")
+    f["properties"]["ci_identity"] = num(r, "identity_adj")
+    f["properties"]["ci_identity_rank"] = r.get("identity_rank", "")
+    f["properties"]["ci_mapping_intensity"] = num(r, "mapping_intensity")
+    f["properties"]["ci_coverage_adjust"] = num(r, "coverage_adjust")
+ci_areas_fc = ci_areas_json
+
+tp_stats = json.load(open("out/trust_proxy_stats.json"))
+tp_rows = list(csv.DictReader(open("out/region17_trust_proxy.csv", encoding="utf-8-sig")))
+tp_by = {r["neighbourhood"]: r for r in tp_rows}
+tp_areas_json = json.loads(json.dumps(areas_json))
+for f in tp_areas_json["features"]:
+    r = tp_by.get(f["properties"]["name"], {})
+    f["properties"]["tp_institutions"] = r.get("institutions", "")
+    f["properties"]["tp_inst_per_10k"] = num(r, "inst_per_10k")
+    f["properties"]["tp_institution_types"] = r.get("institution_types", "")
+    f["properties"]["tp_institution_variety"] = num(r, "institution_variety")
+    f["properties"]["tp_third_places"] = r.get("third_places", "")
+    f["properties"]["tp_third_per_10k"] = num(r, "third_per_10k")
+    f["properties"]["tp_trust_raw"] = num(r, "trust_raw")
+    f["properties"]["tp_trust"] = num(r, "trust_adj")
+    f["properties"]["tp_trust_rank"] = r.get("trust_rank", "")
+    f["properties"]["tp_mapping_intensity"] = num(r, "mapping_intensity")
+    f["properties"]["tp_coverage_adjust"] = num(r, "coverage_adjust")
+    f["properties"]["tp_count_stability"] = r.get("count_stability", "")
+tp_areas_fc = tp_areas_json
+
+bl_stats = json.load(open("out/belonging_stats.json"))
+bl_rows = list(csv.DictReader(open("out/region17_belonging.csv", encoding="utf-8-sig")))
+bl_by = {r["neighbourhood"]: r for r in bl_rows}
+bl_areas_json = json.loads(json.dumps(areas_json))
+for f in bl_areas_json["features"]:
+    r = bl_by.get(f["properties"]["name"], {})
+    f["properties"]["bl_anchors"] = r.get("anchors", "")
+    f["properties"]["bl_anchors_per_10k"] = num(r, "anchors_per_10k")
+    f["properties"]["bl_informal"] = r.get("informal", "")
+    f["properties"]["bl_informal_per_10k"] = num(r, "informal_per_10k")
+    f["properties"]["bl_buildings_150m"] = r.get("buildings_150m", "")
+    f["properties"]["bl_buildings"] = r.get("buildings", "")
+    f["properties"]["bl_daily_150m_pct"] = num(r, "daily_150m_pct")
+    f["properties"]["bl_median_daily_distance_m"] = num(r, "median_daily_distance_m")
+    f["properties"]["bl_named_street_pct"] = num(r, "named_street_pct")
+    f["properties"]["bl_quality_index"] = num(r, "quality_index")
+    f["properties"]["bl_belonging_raw"] = num(r, "belonging_raw")
+    f["properties"]["bl_belonging"] = num(r, "belonging_adj")
+    f["properties"]["bl_belonging_rank"] = r.get("belonging_rank", "")
+    f["properties"]["bl_mapping_intensity"] = num(r, "mapping_intensity")
+    f["properties"]["bl_coverage_adjust"] = num(r, "coverage_adjust")
+    f["properties"]["bl_count_stability"] = r.get("count_stability", "")
+bl_areas_fc = bl_areas_json
+
 bpop_fc = json.load(open("out/region17_building_population.geojson"))
 bpop_stats = json.load(open("out/region17_building_population_stats.json"))
 
@@ -353,12 +426,16 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <label><input type="checkbox" id="cb-green" checked><span class="sq" style="background:#31a354"></span>فضای سبز به ازای جمعیت (محله)</label>
 <label><input type="checkbox" id="cb-pq" checked><span class="sq" style="background:#d95f0e"></span>کیفیت معابر (محله)</label>
 <label><input type="checkbox" id="cb-bpop" checked><span class="sq" style="background:#f16913"></span>جمعیت برآوردی ساختمان‌ها</label>
+<label><input type="checkbox" id="cb-ci" checked><span class="sq" style="background:#c51b8a"></span>کیفیت تجربه فرهنگی (محله)</label>
+<label><input type="checkbox" id="cb-id" checked><span class="sq" style="background:#8c510a"></span>هویت محلی (محله)</label>
+<label><input type="checkbox" id="cb-tp" checked><span class="sq" style="background:#756bb1"></span>اعتماد جانشین (محله)</label>
+<label><input type="checkbox" id="cb-bl" checked><span class="sq" style="background:#31a354"></span>حس تعلق (محله)</label>
 </div>
 <div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__, PCAREA=__PERCAP__, ISO=__ISO__, TRANSIT=__TRANSIT__, EQAREA=__EQAREA__, NQAREA=__NQAREA__, GREENAREA=__GREENAREA__, PQAREA=__PQAREA__, BPOP=__BPOP__, BPOPSTAT=__BPOPSTAT__;
+var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__, BLD=__BLD__, WALK=__WALK__, ADDR=__ADDR__, GAPAREA=__GAPAREA__, PCAREA=__PERCAP__, ISO=__ISO__, TRANSIT=__TRANSIT__, EQAREA=__EQAREA__, NQAREA=__NQAREA__, GREENAREA=__GREENAREA__, PQAREA=__PQAREA__, CIAREA=__CIAREA__, TPAREA=__TPAREA__, BLAREA=__BLAREA__, BPOP=__BPOP__, BPOPSTAT=__BPOPSTAT__;
 var map=L.map('map').setView([35.6566,51.3625],14);
 var baseStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'نقشهٔ پایه: &copy; Esri، HERE، OpenStreetMap'}).addTo(map);
 var baseSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'تصویر: &copy; Esri، Maxar، Earthstar Geographics'});
@@ -378,12 +455,13 @@ L.geoJSON(AR,{style:{color:'#2c3e50',weight:1.2,fillOpacity:0},onEachFeature:fun
 var HEAT=__HEAT__, HB=__HB__, HC=__HC__, CELLM=__CELLM__;
 map.createPane('heatPane'); map.getPane('heatPane').style.zIndex=350;
 function heatColor(n){for(var i=0;i<HB.length;i++){if(n<=HB[i])return HC[i];}return HC[HC.length-1];}
-var LAY={heat:true,bld:true,walk:true,addr:true,gap:true,gapnb:true,pc:true,transit:true,eq:true,nq:true,iso:true,green:true,pq:true,bpop:true};
+var LAY={heat:true,bld:true,walk:true,addr:true,gap:true,gapnb:true,pc:true,transit:true,eq:true,nq:true,iso:true,green:true,pq:true,ci:true,id:true,tp:true,bl:true,bpop:true};
 var heatG=L.layerGroup().addTo(map), bldG=L.layerGroup().addTo(map), walkG=L.layerGroup().addTo(map),
     addrG=L.layerGroup().addTo(map), gapG=L.layerGroup().addTo(map), gapAreaG=L.layerGroup().addTo(map), pcAreaG=L.layerGroup().addTo(map),
     transitG=L.layerGroup().addTo(map), eqAreaG=L.layerGroup().addTo(map), nqAreaG=L.layerGroup().addTo(map),
-    greenAreaG=L.layerGroup().addTo(map), pqAreaG=L.layerGroup().addTo(map), bpopG=L.layerGroup().addTo(map);
-var heatAll=[], bldAll=[], walkAll=[], addrAll=[], gapAll=[], gapAreaAll=[], pcAreaAll=[], transitAll=[], eqAreaAll=[], nqAreaAll=[], greenAreaAll=[], pqAreaAll=[], bpopAll=[];
+    greenAreaG=L.layerGroup().addTo(map), pqAreaG=L.layerGroup().addTo(map), ciAreaG=L.layerGroup().addTo(map),
+    idAreaG=L.layerGroup().addTo(map), tpAreaG=L.layerGroup().addTo(map), blAreaG=L.layerGroup().addTo(map), bpopG=L.layerGroup().addTo(map);
+var heatAll=[], bldAll=[], walkAll=[], addrAll=[], gapAll=[], gapAreaAll=[], pcAreaAll=[], transitAll=[], eqAreaAll=[], nqAreaAll=[], greenAreaAll=[], pqAreaAll=[], ciAreaAll=[], idAreaAll=[], tpAreaAll=[], blAreaAll=[], bpopAll=[];
 /* ---- pedestrian isochrones (5/10/15 min), one service at a time ---- */
 var isoG=L.layerGroup().addTo(map), isoService='همه خدمات', isoMin=10;
 function drawIso(){
@@ -468,6 +546,55 @@ L.geoJSON(PQAREA,{style:function(f){return {color:'#662506',weight:1.5,fillColor
   l.bindTooltip(p.name+' — کیفیت معابر '+p.pq_quality,{sticky:true});
   l._nb=p.name||''; pqAreaAll.push(l);
 }});
+/* ---- culture experience quality by neighbourhood ---- */
+function ciColor(n){var bins=[20,40,60,80],cols=["#fde0dd","#fa9fb5","#f768a1","#c51b8a","#7a0177"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+L.geoJSON(CIAREA,{style:function(f){return {color:'#49006a',weight:1.5,fillColor:ciColor(f.properties.ci_culture||0),fillOpacity:.55};},onEachFeature:function(f,l){
+  var p=f.properties;
+  l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>کیفیت تجربه فرهنگی: '+p.ci_culture+' از ۱۰۰ (رتبه '+p.ci_culture_rank+')'+
+    '<br>مکان فرهنگی: '+p.ci_culture_places+'<br>مکان فرهنگی به ازای ۱۰ هزار نفر: '+p.ci_culture_per_10k+
+    '<br>فضای شخص سوم: '+p.ci_third+'<br>تنوع انواع: '+p.ci_culture_variety+
+    '<br>دسترسی ۵۰۰ متری (ساختمان): '+p.ci_access_500m+'٪<br>میانهٔ فاصله تا مکان فرهنگی: '+p.ci_median_distance_m+' متر'+
+    '<br>نمرهٔ خام: '+p.ci_culture_raw+'<br>ضریب تصحیح پوشش: '+p.ci_coverage_adjust+'</div>');
+  l.bindTooltip(p.name+' — کیفیت تجربه فرهنگی '+p.ci_culture,{sticky:true});
+  l._nb=p.name||''; ciAreaAll.push(l);
+}});
+/* ---- local identity by neighbourhood ---- */
+function idColor(n){var bins=[20,40,60,80],cols=["#f6e8c3","#dfc27d","#bf812d","#8c510a","#543005"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+L.geoJSON(CIAREA,{style:function(f){return {color:'#3f1f00',weight:1.5,fillColor:idColor(f.properties.ci_identity||0),fillOpacity:.55};},onEachFeature:function(f,l){
+  var p=f.properties;
+  l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>هویت محلی: '+p.ci_identity+' از ۱۰۰ (رتبه '+p.ci_identity_rank+')'+
+    '<br>نشانهٔ تاریخی: '+p.ci_heritage+'<br>نشانهٔ تاریخی در کیلومترمربع: '+p.ci_heritage_per_km2+
+    '<br>لنگر محله: '+p.ci_anchors+'<br>لنگر به ازای ۱۰ هزار نفر: '+p.ci_anchors_per_10k+
+    '<br>معابر نام‌دار: '+p.ci_named_street_pct+'٪<br>نقاط نام‌دار: '+p.ci_named_poi_pct+'٪'+
+    '<br>نمرهٔ خام: '+p.ci_identity_raw+'<br>ضریب تصحیح پوشش: '+p.ci_coverage_adjust+'</div>');
+  l.bindTooltip(p.name+' — هویت محلی '+p.ci_identity,{sticky:true});
+  l._nb=p.name||''; idAreaAll.push(l);
+}});
+/* ---- trust proxy by neighbourhood ---- */
+function tpColor(n){var bins=[20,40,60,80],cols=["#f2f0f7","#cbc9e2","#9e9ac8","#756bb1","#54278f"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+L.geoJSON(TPAREA,{style:function(f){return {color:'#3f007d',weight:1.5,fillColor:tpColor(f.properties.tp_trust||0),fillOpacity:.55,dashArray:'4 3'};},onEachFeature:function(f,l){
+  var p=f.properties;
+  l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>اعتماد (جانشین): '+p.tp_trust+' از ۱۰۰ (رتبه '+p.tp_trust_rank+')'+
+    '<br><i>این عدد اعتماد را اندازه نمی‌گیرد؛ فقط چگالی نهادها و فضاهای شخص سوم را نشان می‌دهد.</i>'+
+    '<br>نهاد محلی: '+p.tp_institutions+'<br>نهاد به ازای ۱۰ هزار نفر: '+p.tp_inst_per_10k+
+    '<br>انواع نهاد: '+p.tp_institution_types+'<br>فضای شخص سوم: '+p.tp_third_places+'<br>فضای شخص سوم به ازای ۱۰ هزار نفر: '+p.tp_third_per_10k+
+    '<br>نمرهٔ خام: '+p.tp_trust_raw+'<br>ضریب تصحیح پوشش: '+p.tp_coverage_adjust+'<br>پایداری شمار: '+p.tp_count_stability+'</div>');
+  l.bindTooltip(p.name+' — اعتماد (جانشین) '+p.tp_trust,{sticky:true});
+  l._nb=p.name||''; tpAreaAll.push(l);
+}});
+/* ---- sense of belonging by neighbourhood ---- */
+function blColor(n){var bins=[20,40,60,80],cols=["#e5f5e0","#a1d99b","#74c476","#31a354","#006d2c"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
+L.geoJSON(BLAREA,{style:function(f){return {color:'#00441b',weight:1.5,fillColor:blColor(f.properties.bl_belonging||0),fillOpacity:.55};},onEachFeature:function(f,l){
+  var p=f.properties;
+  l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>حس تعلق: '+p.bl_belonging+' از ۱۰۰ (رتبه '+p.bl_belonging_rank+')'+
+    '<br>لنگر محله: '+p.bl_anchors+'<br>لنگر به ازای ۱۰ هزار نفر: '+p.bl_anchors_per_10k+
+    '<br>مکان غیررسمی: '+p.bl_informal+'<br>مکان غیررسمی به ازای ۱۰ هزار نفر: '+p.bl_informal_per_10k+
+    '<br>ساختمان با نیاز روزانه در ۱۵۰ متر: '+p.bl_daily_150m_pct+'٪<br>میانهٔ فاصلهٔ نیاز روزانه: '+p.bl_median_daily_distance_m+' متر'+
+    '<br>معابر نام‌دار: '+p.bl_named_street_pct+'٪<br>شاخص کیفیت معابر: '+p.bl_quality_index+
+    '<br>نمرهٔ خام: '+p.bl_belonging_raw+'<br>ضریب تصحیح پوشش: '+p.bl_coverage_adjust+'<br>پایداری شمار: '+p.bl_count_stability+'</div>');
+  l.bindTooltip(p.name+' — حس تعلق '+p.bl_belonging,{sticky:true});
+  l._nb=p.name||''; blAreaAll.push(l);
+}});
 /* ---- estimated building population ---- */
 function bpopColor(n){var bins=[5,15,40,100,250],cols=["#ffffb2","#fed976","#feb24c","#fd8d3c","#f16913","#a63603"];for(var i=0;i<bins.length;i++){if(n<=bins[i])return cols[i];}return cols[cols.length-1];}
 L.geoJSON(BPOP,{style:function(f){return {color:'#7f2704',weight:1,fillColor:bpopColor(f.properties.population_estimate||0),fillOpacity:.8};},onEachFeature:function(f,l){
@@ -545,13 +672,13 @@ function draw(){
   cluster.clearLayers();
   for(var i in markers){ var m=markers[i];
     if(active[m._g] && (!nbActive || m._nb===nbActive)) cluster.addLayer(m); }
-  [[heatG,heatAll,'heat'],[bldG,bldAll,'bld'],[walkG,walkAll,'walk'],[addrG,addrAll,'addr'],[gapG,gapAll,'gap'],[gapAreaG,gapAreaAll,'gapnb'],[pcAreaG,pcAreaAll,'pc'],[transitG,transitAll,'transit'],[eqAreaG,eqAreaAll,'eq'],[nqAreaG,nqAreaAll,'nq'],[greenAreaG,greenAreaAll,'green'],[pqAreaG,pqAreaAll,'pq'],[bpopG,bpopAll,'bpop']].forEach(function(t){
+  [[heatG,heatAll,'heat'],[bldG,bldAll,'bld'],[walkG,walkAll,'walk'],[addrG,addrAll,'addr'],[gapG,gapAll,'gap'],[gapAreaG,gapAreaAll,'gapnb'],[pcAreaG,pcAreaAll,'pc'],[transitG,transitAll,'transit'],[eqAreaG,eqAreaAll,'eq'],[nqAreaG,nqAreaAll,'nq'],[greenAreaG,greenAreaAll,'green'],[pqAreaG,pqAreaAll,'pq'],[ciAreaG,ciAreaAll,'ci'],[idAreaG,idAreaAll,'id'],[tpAreaG,tpAreaAll,'tp'],[blAreaG,blAreaAll,'bl'],[bpopG,bpopAll,'bpop']].forEach(function(t){
     t[0].clearLayers();
     if(!LAY[t[2]]) return;
     t[1].forEach(function(l){ if(!nbActive || l._nb===nbActive) t[0].addLayer(l); });
   });
 }
-['heat','bld','walk','addr','gap','gapnb','pc','transit','eq','nq','iso','green','pq','bpop'].forEach(function(k){
+['heat','bld','walk','addr','gap','gapnb','pc','transit','eq','nq','iso','green','pq','ci','id','tp','bl','bpop'].forEach(function(k){
   var cb=document.getElementById('cb-'+k);
   cb.onchange=function(e){ LAY[k]=e.target.checked;
     if(k==='iso'){ if(e.target.checked){map.addLayer(isoG);}else{map.removeLayer(isoG);} return; }
@@ -585,6 +712,9 @@ map_html = (map_html.replace("__DATA__", json.dumps(pts, ensure_ascii=False))
             .replace("__NQAREA__", json.dumps(nq_areas_fc, ensure_ascii=False))
             .replace("__GREENAREA__", json.dumps(gr_areas_fc, ensure_ascii=False))
             .replace("__PQAREA__", json.dumps(pq_areas_fc, ensure_ascii=False))
+            .replace("__CIAREA__", json.dumps(ci_areas_fc, ensure_ascii=False))
+            .replace("__TPAREA__", json.dumps(tp_areas_fc, ensure_ascii=False))
+            .replace("__BLAREA__", json.dumps(bl_areas_fc, ensure_ascii=False))
             .replace("__BPOP__", json.dumps(bpop_fc, ensure_ascii=False))
             .replace("__BPOPSTAT__", json.dumps({"buildings": bpop_stats.get("buildings"),
                                                    "mean": bpop_stats.get("mean_population_per_building")}, ensure_ascii=False))
@@ -648,6 +778,45 @@ pqrows = "".join(
     for r in pq_stats["neighbourhoods"])
 pq_best = max(pq_stats["neighbourhoods"], key=lambda r: r["quality_index"])
 pq_worst = min(pq_stats["neighbourhoods"], key=lambda r: r["quality_index"])
+
+ci_d = ci_stats["district"]
+tp_d = tp_stats["district"]
+bl_d = bl_stats["district"]
+ci_tr = "".join(
+    f"<tr><td>{html.escape(r['neighbourhood'])}</td><td>{r['culture']}</td><td>{r['culture_per_10k']}</td>"
+    f"<td>{r['access_500m_pct']}</td><td>{r['median_distance_m']}</td><td>{r['third']}</td>"
+    f"<td>{r['culture_raw']}</td><td><b>{r['culture_adj']}</b></td><td>{r['culture_rank']}</td>"
+    f"<td style='width:18%'>{bar_css(r['culture_adj'], 100)}</td></tr>"
+    for r in sorted(ci_stats["neighbourhoods"], key=lambda r: r["culture_rank"]))
+id_tr = "".join(
+    f"<tr><td>{html.escape(r['neighbourhood'])}</td><td>{r['heritage']}</td><td>{r['heritage_per_km2']}</td>"
+    f"<td>{r['anchors']}</td><td>{r['anchors_per_10k']}</td><td>{r['named_street_pct']}</td>"
+    f"<td>{r['named_poi_pct']}</td><td>{r['identity_raw']}</td><td><b>{r['identity_adj']}</b></td><td>{r['identity_rank']}</td>"
+    f"<td style='width:18%'>{bar_css(r['identity_adj'], 100)}</td></tr>"
+    for r in sorted(ci_stats["neighbourhoods"], key=lambda r: r["identity_rank"]))
+tp_tr = "".join(
+    f"<tr><td>{html.escape(r['neighbourhood'])}</td><td>{r['institutions']}</td><td>{r['inst_per_10k']}</td>"
+    f"<td>{r['institution_types']}</td><td>{r['third_places']}</td><td>{r['third_per_10k']}</td>"
+    f"<td>{r['trust_raw']}</td><td><b>{r['trust_adj']}</b></td><td>{r['trust_rank']}</td>"
+    f"<td>{html.escape(r['count_stability'])}</td><td style='width:18%'>{bar_css(r['trust_adj'], 100)}</td></tr>"
+    for r in sorted(tp_stats["neighbourhoods"], key=lambda r: r["trust_rank"]))
+bl_tr = "".join(
+    f"<tr><td>{html.escape(r['neighbourhood'])}</td><td>{r['anchors']}</td><td>{r['anchors_per_10k']}</td>"
+    f"<td>{r['informal']}</td><td>{r['informal_per_10k']}</td><td>{r['daily_150m_pct']}</td>"
+    f"<td>{r['median_daily_distance_m']}</td><td>{r['named_street_pct']}</td>"
+    f"<td>{r['belonging_raw']}</td><td><b>{r['belonging_adj']}</b></td><td>{r['belonging_rank']}</td>"
+    f"<td>{html.escape(r['count_stability'])}</td><td style='width:18%'>{bar_css(r['belonging_adj'], 100)}</td></tr>"
+    for r in sorted(bl_stats["neighbourhoods"], key=lambda r: r["belonging_rank"]))
+ci_best = "، ".join(b["neighbourhood"] for b in ci_stats["culture"]["best"])
+ci_best_s = ci_stats["culture"]["best"][0]["score"]
+ci_worst = "، ".join(b["neighbourhood"] for b in ci_stats["culture"]["worst"])
+ci_worst_s = ci_stats["culture"]["worst"][0]["score"]
+id_best = ci_stats["identity"]["best"][0]
+id_worst = ci_stats["identity"]["worst"][0]
+tp_best = tp_stats["best"][0]
+tp_worst = tp_stats["worst"][0]
+bl_best = bl_stats["best"][0]
+bl_worst = bl_stats["worst"][0]
 
 report = f"""<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <title>گزارش داده‌های منطقه ۱۷ تهران</title>
@@ -744,7 +913,50 @@ tr:nth-child(even){{background:#f7f9fc}}
 در {pqd['lit_unknown_pct']}٪ برچسب روشنایی و در همهٔ طول برچسب 
 <code>smoothness</code> غایب است. برچسب غایب «ناشناخته» شمرده شده، نه «ضعیف»؛ ولی در شاخص سهمی نمی‌گیرد.
 برای قضاوت نهایی باید این برچسب‌ها با پیمایش میدانی پر شوند. لایهٔ رنگی «کیفیت معابر» در نقشه همین شاخص را برای هر محله نشان می‌دهد.</p>
-<h2>۱۰. کیفیت داده</h2>
+<h2>۱۰. کیفیت تجربه فرهنگی، هویت محلی، اعتماد (جانشین) و حس تعلق</h2>
+<p>این چهار شاخص برای ۱۴ محله از داده‌های موجود همین پروژه ساخته شده‌اند؛ منبع دادهٔ جدیدی اضافه نشده است.
+نمره‌ها از ۰ تا ۱۰۰ هستند و سقف هر جزء «دو برابر میانهٔ منطقه» است. برای هر شاخص، نمرهٔ خام و نمرهٔ اصلاح‌شده آمده است.
+ضریب تصحیح پوشش از شدت نقشه‌نگاری هر محله در OSM ساخته شده و به بازهٔ ۰٫۵ تا ۲٫۰ محدود شده است.</p>
+<h3>۱۰-۱. کیفیت تجربه فرهنگی</h3>
+<p>وزن اجزا: عرضهٔ مکان فرهنگی ۳۰٪، دسترسی ۵۰۰ متری ۳۵٪، تنوع انواع ۲۰٪ و فضای شخص سوم ۱۵٪.
+در کل منطقه {ci_d['culture']} مکان فرهنگی، {ci_d['heritage']} نشانهٔ تاریخی و {ci_d['third']} فضای شخص سوم ثبت شده و میانهٔ فاصلهٔ ساختمان‌ها تا مکان فرهنگی {ci_d['median_distance_m']} متر است.</p>
+<table><tr><th>محله</th><th>مکان فرهنگی</th><th>در ۱۰ هزار نفر</th><th>دسترسی ۵۰۰م (٪)</th>
+<th>میانهٔ فاصله (متر)</th><th>فضای شخص سوم</th><th>خام</th><th>اصلاح‌شده</th><th>رتبه</th><th></th></tr>{ci_tr}</table>
+<p><b>نتیجه:</b> بیشترین نمرهٔ اصلاح‌شده {ci_best} ({ci_best_s}) و کمترین {ci_worst} ({ci_worst_s}).</p>
+<h3>۱۰-۲. هویت محلی</h3>
+<p>وزن اجزا: نشانهٔ تاریخی ۳۵٪، لنگر محله ۳۰٪، معابر نام‌دار ۲۰٪ و نقاط نام‌دار ۱۵٪.
+در کل منطقه {ci_d['anchors']} لنگر محله ثبت شده است.</p>
+<table><tr><th>محله</th><th>نشانهٔ تاریخی</th><th>در کیلومترمربع</th><th>لنگر</th><th>در ۱۰ هزار نفر</th>
+<th>معابر نام‌دار (٪)</th><th>نقاط نام‌دار (٪)</th><th>خام</th><th>اصلاح‌شده</th><th>رتبه</th><th></th></tr>{id_tr}</table>
+<p><b>نتیجه:</b> بیشترین نمرهٔ اصلاح‌شده {html.escape(id_best['neighbourhood'])} ({id_best['score']}) و کمترین {html.escape(id_worst['neighbourhood'])} ({id_worst['score']}).</p>
+<h3>۱۰-۳. اعتماد اجتماعی (جانشین)</h3>
+<p class="note">{html.escape(tp_stats['warning'])} وزن اجزا: نهاد محلی به ازای ۱۰ هزار نفر ۴۰٪، فضای شخص سوم به ازای ۱۰ هزار نفر ۴۰٪ و تنوع نهادها ۲۰٪.
+در کل منطقه {tp_d['institutions']} نهاد محلی ({tp_d['institution_types']} نوع) و {tp_d['third_places']} فضای شخص سوم ثبت شده است.</p>
+<table><tr><th>محله</th><th>نهاد</th><th>در ۱۰ هزار نفر</th><th>انواع نهاد</th><th>فضای شخص سوم</th>
+<th>در ۱۰ هزار نفر</th><th>خام</th><th>اصلاح‌شده</th><th>رتبه</th><th>پایداری شمار</th><th></th></tr>{tp_tr}</table>
+<p><b>نتیجه:</b> بیشترین نمرهٔ اصلاح‌شده {html.escape(tp_best['neighbourhood'])} ({tp_best['score']}) و کمترین {html.escape(tp_worst['neighbourhood'])} ({tp_worst['score']}).</p>
+<h3>۱۰-۴. حس تعلق</h3>
+<p class="note">{html.escape(bl_stats['warning'])} وزن اجزا: لنگر محله به ازای ۱۰ هزار نفر ۳۰٪، دسترسی به نیاز روزانه در ۱۵۰ متر ۲۵٪،
+مکان غیررسمی به ازای ۱۰ هزار نفر ۲۵٪ و معابر نام‌دار ۲۰٪. در کل منطقه {bl_d['anchors']} لنگر و {bl_d['informal']} مکان غیررسمی ثبت شده،
+{bl_d['buildings_within_150m_pct']}٪ ساختمان‌ها در ۱۵۰ متری نیاز روزانه‌اند و میانهٔ فاصله {bl_d['median_daily_distance_m']} متر است.
+برای دسترسی روزانه شعاع ۱۵۰ متر به کار رفت، چون در شعاع ۴۰۰ متر همهٔ محله‌ها به ۱۰۰٪ می‌رسیدند.</p>
+<table><tr><th>محله</th><th>لنگر</th><th>در ۱۰ هزار نفر</th><th>مکان غیررسمی</th><th>در ۱۰ هزار نفر</th>
+<th>نیاز روزانه در ۱۵۰م (٪)</th><th>میانهٔ فاصله (متر)</th><th>معابر نام‌دار (٪)</th><th>خام</th><th>اصلاح‌شده</th><th>رتبه</th><th>پایداری شمار</th><th></th></tr>{bl_tr}</table>
+<p><b>نتیجه:</b> بیشترین نمرهٔ اصلاح‌شده {html.escape(bl_best['neighbourhood'])} ({bl_best['score']}) و کمترین {html.escape(bl_worst['neighbourhood'])} ({bl_worst['score']}).</p>
+<div class="note">
+<p><b>محدودیت‌های مشترک:</b></p>
+<ul>
+<li>هر چهار شاخص جانشین‌اند و سنجش مستقیم نیستند. اعتماد و تعلق از روی شمار مکان‌ها تخمین زده شده‌اند، نه از پرسش از مردم.</li>
+<li>نمرهٔ خام با شدت نقشه‌نگاری OSM همبستگی دارد: فرهنگی {ci_stats['bias']['culture_vs_mapping']}، هویتی {ci_stats['bias']['identity_vs_mapping']}، اعتماد {tp_d['bias_vs_mapping']} و تعلق {bl_d['bias_vs_mapping']}. تصحیح پوشش این اثر را کم می‌کند، ولی حذف نمی‌کند.</li>
+<li>شمار مکان‌ها در بعضی محله‌ها کم است (مثلاً فقط {ci_d['culture']} مکان فرهنگی در کل منطقه) و رتبهٔ آن‌ها ناپایدار است. برچسب پایداری شمار فقط به شمار مشاهده‌ها اشاره دارد، نه به اعتبار شاخص.</li>
+<li>در تعلق، جلیلی تنها محله‌ای است که پایداری شمار آن low است.</li>
+<li>در شاخص‌های اعتماد و تعلق، مکان ثبت‌شده ممکن است تعطیل، خالی یا خصوصی باشد؛ دادهٔ بهره‌برداری و دسترسی واقعی نداریم.</li>
+<li>مدرسه و مسجد به کل شهر خدمت می‌کنند، نه فقط به محله؛ و بعضی سرای محله‌ها در OSM ثبت نشده‌اند.</li>
+<li>برای سنجش واقعی اعتماد و تعلق، یک پیمایش کوتاه محله‌ای (۵ تا ۸ پرسش، دست‌کم ۱۰۰ نفر در هر محله) لازم است.</li>
+</ul>
+<p>لایه‌های رنگی «کیفیت تجربه فرهنگی»، «هویت محلی»، «اعتماد جانشین» و «حس تعلق» در نقشه همین چهار شاخص را برای هر محله نشان می‌دهند؛ لایهٔ اعتماد با خط‌چین مشخص شده است.</p>
+</div>
+<h2>۱۱. کیفیت داده</h2>
 <table>
 <tr><th>شاخص</th><th>تعداد رکورد</th></tr>
 <tr><td>دارای شماره تلفن</td><td>{stats['with_phone']:,}</td></tr>
@@ -754,14 +966,14 @@ tr:nth-child(even){{background:#f7f9fc}}
 <tr><td>بدون نام</td><td>{stats['total'] - stats['named']:,}</td></tr>
 <tr><td>معبر بی‌نام</td><td>{stats['unnamed_streets']:,}</td></tr>
 </table>
-<h2>۱۱. محدودیت‌ها</h2>
+<h2>۱۲. محدودیت‌ها</h2>
 <div class="note">
 <p><b>این داده از گوگل مپ نیست.</b> استخراج انبوه از Google Maps با شرایط استفاده گوگل و قوانین آن مغایر است و فقط با
 Places API و هزینه پرداختی انجام می‌شود. داده بالا از OpenStreetMap است که آزاد و قابل استفاده است.</p>
 <p>پوشش OpenStreetMap در تهران کامل نیست. برای نمونه فقط {stats['with_phone']:,} رکورد از {stats['total']:,} رکورد شماره تلفن دارد.
 برای داده کامل تجاری، استفاده از Google Places API یا کسب‌وکارهای ایرانی لازم است.</p>
 </div>
-<h2>۱۲. فایل‌های خروجی</h2>
+<h2>۱۳. فایل‌های خروجی</h2>
 <table>
 <tr><th>فایل</th><th>محتوا</th></tr>
 <tr><td>region17_pois.xlsx</td><td>کاربرگ اکسل با شیت جداگانه برای هر گروه</td></tr>
@@ -775,6 +987,9 @@ Places API و هزینه پرداختی انجام می‌شود. داده با�
 <tr><td>region17_addresses.csv</td><td>نقاط آدرس</td></tr>
 <tr><td>region17_access.csv</td><td>دسترسی هر محله به چهار خدمت</td></tr>
 <tr><td>region17_passage_quality.csv</td><td>کیفیت معابر هر محله</td></tr>
+<tr><td>region17_culture_identity.csv</td><td>کیفیت تجربه فرهنگی و هویت محلی هر محله</td></tr>
+<tr><td>region17_trust_proxy.csv</td><td>اعتماد اجتماعی (جانشین) هر محله</td></tr>
+<tr><td>region17_belonging.csv</td><td>حس تعلق هر محله</td></tr>
 </table>
 </body></html>"""
 open("out/region17_report.html", "w", encoding="utf-8").write(report)
